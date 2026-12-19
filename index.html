@@ -1,0 +1,575 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=dad5472e-6d28-4fe8-9490-018ec37dbf5c
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. --><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>FamilyStars</title><meta name="claude:search" content="Tablero familiar de tareas para niños con estrellas, organizado por mañana, tarde y noche, con un reloj de limpieza en equipo de 10 minutos, premios, una mascota dragón compartida, un mapa de aventura, un calendario mensual con cuenta atrás y el menú de la semana con lista de la compra. Los padres aprueban con un PIN. Parecido a una tabla de recompensas o chore chart."><meta name="theme-color" content="#0f7c63"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FamilyStars"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet"><style id="css">
+:root{color-scheme:light dark;--bg:#f4faf6;--card:#fff;--ink:#13221d;--mute:#5b6e66;--line:#dce8e1;--brand:#0f7c63;--sun:#ffcf33;--ok:#1f9d55;--okbg:#e3f6ea;--pbg:#fff6d6;--pln:#e8b923;--soft:#eef7f2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1916;--card:#152723;--ink:#eaf5ef;--mute:#9db3a9;--line:#24403a;--okbg:#173a28;--pbg:#3a3214;--soft:#11231f}}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1916;--card:#152723;--ink:#eaf5ef;--mute:#9db3a9;--line:#24403a;--okbg:#173a28;--pbg:#3a3214;--soft:#11231f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.scroll{overflow-x:auto}
+.mute{color:var(--mute);font-size:15px}
+.btn{min-height:48px;padding:8px 18px;border-radius:14px;border:0;background:var(--brand);color:#fff;font-weight:800}
+.btn.sec{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btn.sm{min-height:44px;padding:6px 12px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:default}
+.bar{height:16px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .4s}
+.bar.sm{height:10px}
+input,select{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:8px 12px;font-size:16px;width:100%}
+main{max-width:1120px;margin:0 auto;padding:18px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px}
+header{background:var(--brand);color:#fff;padding-top:env(safe-area-inset-top)}
+.top{max-width:1120px;margin:0 auto;padding:14px 16px 6px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{font-size:34px}
+.logo{color:var(--sun)}
+.date{opacity:.85;font-weight:700}
+.sv{margin-left:auto;font-size:14px;opacity:.85}
+nav{max-width:1120px;margin:0 auto;padding:6px 16px 14px;display:flex;gap:8px}
+nav button{flex:none;min-height:48px;padding:6px 16px;border-radius:99px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:800;font-size:17px;position:relative}
+nav button.on{background:#fff;color:var(--brand);border-color:#fff}
+.badge{position:absolute;top:-6px;right:-6px;background:var(--sun);color:#3a2a00;border-radius:99px;min-width:24px;height:24px;font-size:13px;display:grid;place-items:center;padding:0 6px}
+.kid{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-left:10px solid var(--kc);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.av{width:76px;height:76px;border-radius:50%;background:var(--kc);color:#fff;display:grid;place-items:center;font:800 40px 'Baloo 2',sans-serif;flex:none;border:4px solid var(--kc);padding:0}
+.av.emo{background:#fff;font-size:46px}
+.kid h2{font-size:40px}
+.bal{margin:0;font-weight:800;font-size:28px}.bal small{font-size:16px;color:var(--mute)}
+.star{color:var(--sun);text-shadow:0 1px 0 #c99a00}
+.pp{margin:0;color:#a37a00;font-weight:700}
+.prog{margin-left:auto;min-width:200px;flex:1;max-width:340px}
+.prog p{margin:0 0 6px;font-weight:700}
+.slot{display:flex;align-items:center;gap:10px;font-size:26px;margin:22px 0 10px}
+.slot span{font:700 15px Nunito,sans-serif;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.task{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:12px 14px;min-height:76px;position:relative;transition:transform .1s;width:100%}
+.task:active{transform:scale(.97)}
+.task .em{font-size:38px;line-height:1;flex:none}
+.task .tt{flex:1;font-weight:800;font-size:18px;line-height:1.25}
+.task .tt small{display:block;font-weight:600;font-size:14px;color:var(--mute)}
+.task .ss{color:var(--sun);font-size:20px;letter-spacing:1px;flex:none;text-shadow:0 1px 0 #c99a00}
+.task .mk{width:40px;height:40px;border-radius:50%;border:3px solid var(--line);flex:none;display:grid;place-items:center;font-size:22px;font-weight:800}
+.task.p{background:var(--pbg);border-color:var(--pln);border-style:dashed}
+.task.ok{background:var(--okbg);border-color:var(--ok)}
+.task.ok .mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.grid.big{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.grid.big .task{flex-direction:column;justify-content:center;text-align:center;min-height:190px;gap:8px;padding:30px 8px 14px}
+.grid.big .em{font-size:68px}
+.grid.big .tt{font-size:20px;flex:none}
+.grid.big .mk{position:absolute;top:8px;right:8px;width:34px;height:34px;font-size:18px}
+.rush{grid-column:1/-1;background:#dff5ec;border:3px solid #49b98e;border-radius:20px;padding:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rush{background:#12332a}}
+:root[data-theme=dark] .rush{background:#12332a}
+.rush .task{flex:1;min-width:240px;border-color:#49b98e}
+.rush .lab{width:100%;font-weight:800;color:#18765a;font-size:14px}
+.go{min-height:64px;padding:8px 20px;border-radius:16px;border:0;background:#18765a;color:#fff;font-weight:800;font-size:18px}
+.hint{margin-top:16px}
+.pen{background:#fde8e4;color:#8a2414;border-radius:16px;padding:12px 16px;font-weight:700;margin-bottom:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chips label{display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px;border-radius:99px;border:2px solid var(--line);font-weight:700}
+.chips input{width:auto;min-height:0}
+.drag{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;margin-bottom:18px}
+@media(max-width:760px){.drag{grid-template-columns:minmax(0,1fr)}}
+.stage{background:radial-gradient(circle at 50% 70%,#bfeccf,#7fd3b0 60%,#0f7c63);border-radius:28px;min-height:340px;display:grid;place-items:end center;padding:20px;position:relative;overflow:hidden}
+.drg{display:block;max-width:100%;height:auto}
+.wig{animation:wig .6s ease}
+.jump{animation:jump .7s ease}
+@keyframes wig{25%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
+@keyframes jump{40%{transform:translateY(-60px) scale(1.05)}70%{transform:translateY(0) scale(.96,1.04)}}
+.fx{position:absolute;font-size:34px;animation:up 1.4s ease-out forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-160px);opacity:0}}
+.lvl{font-weight:800;color:var(--brand);margin:2px 0 12px;font-size:20px}
+.mood{font-weight:700;font-size:19px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;align-items:center}
+.team{background:var(--pbg);border-radius:16px;padding:12px 14px;font-weight:700;margin:12px 0}
+.map{display:block;width:100%;height:auto;border-radius:20px}
+.mapinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;margin-top:12px}
+.mapinfo div{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:10px 12px;border-left:6px solid var(--kc)}
+.mapinfo b{font-size:30px;line-height:1}
+.prizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.prize .pe{font-size:56px;line-height:1}
+.prize h3{font-size:26px;margin-top:6px}
+.cost{font-weight:800;font-size:22px;margin:4px 0 10px;color:#a37a00}
+.pk{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:8px}
+.pk span{font-weight:800;color:var(--kc)}
+.pk .bar i{background:var(--kc)}
+.li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;background:var(--kc)}
+.li .grow{flex:1;min-width:160px}
+.li b{font-weight:800}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.sec-h h2{font-size:28px;flex:1}
+.cds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.cd{background:var(--kc);color:#fff;border-radius:18px;padding:14px 16px}
+.cd b{display:block;font:800 22px 'Baloo 2',sans-serif;line-height:1.1}
+.cd span{font-weight:800;font-size:26px}
+.cd small{display:block;opacity:.9;font-weight:700}
+.mh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.mh h2{flex:1;font-size:28px}
+.mh h2::first-letter{text-transform:uppercase}
+.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.month .wd{text-align:center;font-weight:800;color:var(--mute);font-size:14px;padding:4px 0}
+.dc{min-height:86px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:4px 5px;text-align:left;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.dc.out{visibility:hidden}
+.dc.today{border-color:var(--brand)}
+.dc.sel{background:var(--soft);border-color:var(--sun)}
+.dc .n{font-weight:800;font-size:15px}
+.dc .e{font-size:11.5px;line-height:1.2;font-weight:700;color:#fff;background:var(--kc);border-radius:6px;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc .more{font-size:11px;color:var(--mute);font-weight:700}
+@media(max-width:600px){.dc{min-height:54px}.dc .e{font-size:0;height:6px;padding:0}.dc .more{display:none}}
+form.ev{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
+form.ev .who{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+form.ev .who label{display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px;border-radius:99px;border:2px solid var(--line);font-weight:800;color:var(--kc)}
+form.ev .who input{width:auto;min-height:0;accent-color:var(--kc)}
+form.ev .btn{grid-column:1/-1}
+@media(max-width:600px){form.ev{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form.ev .t{grid-column:1/-1}}
+.day{font-family:'Baloo 2',sans-serif;font-size:22px;margin:16px 0 4px}
+.day.today{color:var(--brand)}
+.ev-i{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:8px solid var(--kc);border-radius:14px;padding:10px 14px;margin-bottom:8px}
+.ev-i .h{font-weight:800;min-width:52px}
+.ev-i .grow{flex:1}
+.ev-i small{color:var(--kc);font-weight:800}
+.x{min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;font-size:20px}
+.tonight{background:linear-gradient(135deg,#ff8a5b,#ef5b45);color:#fff;border-radius:24px;padding:22px;margin-bottom:16px;display:flex;gap:18px;align-items:center}
+.tonight .big{font-size:64px;line-height:1}
+.tonight small{font-weight:800;opacity:.9;font-size:14px}
+.tonight h2{font-size:38px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.wk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.wk:first-of-type{border-top:0}
+.wk .dn{min-width:92px;font-weight:800;color:var(--mute)}
+.wk.today .dn{color:var(--brand)}
+.wk.today{background:var(--soft);border-radius:12px;padding:10px}
+.wk b{display:block}
+.wk small{color:var(--mute)}
+.mrow{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:center;margin-bottom:8px}
+@media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr)}}
+.shopadd{display:flex;gap:8px}
+.si{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.si button.ck{flex:1;display:flex;align-items:center;gap:12px;min-height:48px;background:transparent;border:0;text-align:left;font-weight:700}
+.si .box{width:30px;height:30px;border-radius:8px;border:3px solid var(--line);display:grid;place-items:center;flex:none;color:#fff;font-weight:800}
+.si.done .box{background:var(--ok);border-color:var(--ok)}
+.si.done .ck span:last-child{text-decoration:line-through;color:var(--mute)}
+.modal{position:fixed;inset:0;background:rgba(8,20,16,.6);display:grid;place-items:center;padding:16px;z-index:8}
+.sheet{background:var(--card);border-radius:24px;padding:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+.avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px;margin-top:12px}
+.avgrid button{font-size:44px;min-height:80px;border-radius:18px;border:3px solid var(--line);background:var(--soft)}
+.avgrid button.on{border-color:var(--sun);background:var(--pbg)}
+.timer{position:fixed;inset:0;background:#0f5c4a;color:#fff;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+.timer h2{font-size:40px}
+.clock{font:800 min(28vw,200px)/1 'Baloo 2',sans-serif;font-variant-numeric:tabular-nums}
+.jobs{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.job{background:rgba(255,255,255,.12);border-radius:18px;padding:12px 18px;display:flex;gap:12px;align-items:center;font-weight:800;font-size:19px;text-align:left}
+.job .a{font-size:40px}
+.job.done{background:#1f9d55}
+button.job{border:0;color:#fff;min-height:64px}
+.grid.big .rush .task{min-height:150px;max-width:360px}
+.timer .btn{background:#fff;color:#0f5c4a}
+.timer .btn.sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.pinbox{max-width:420px}
+.pinbox form{display:grid;gap:10px}
+.adj{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0}
+.adj b{min-width:90px;color:var(--kc)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#13221d;color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;z-index:10;max-width:90vw}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div id="app"></div><script id="state" type="application/json">{"v":2,"ts":0}</script><script id="code">
+{
+const HEAD='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>FamilyStars</title><meta name="claude:search" content="Tablero familiar de tareas para niños con estrellas, organizado por mañana, tarde y noche, con un reloj de limpieza en equipo de 10 minutos, premios, una mascota dragón compartida, un mapa de aventura, un calendario mensual con cuenta atrás y el menú de la semana con lista de la compra. Los padres aprueban con un PIN. Parecido a una tabla de recompensas o chore chart."><meta name="theme-color" content="#0f7c63"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FamilyStars"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">';
+const CSS=document.getElementById('css').textContent;
+const CODE=document.getElementById('code').textContent;
+const KIDS={k1:{color:'#ef5b45',big:false},k2:{color:'#2f7ae5',big:true}};
+const KK=['k1','k2'];
+const ALL=[0,1,2,3,4,5,6];
+const SLOTS=[['m','Mañana','☀️'],['t','Tarde','🌤️'],['n','Noche','🌙']];
+const TASKS={
+k1:[
+{id:'cama',e:'🛏️',t:'Hacer la cama',s:1,d:ALL,sl:'m'},
+{id:'dientes',e:'🪥',t:'Lavarse los dientes',s:1,d:ALL,sl:'m'},
+{id:'vestirse',e:'👗',t:'Vestirse y asearse',s:2,d:ALL,sl:'m',n:'Lavarse la cara, peinarse y vestirse'},
+{id:'llegar',e:'🧥',t:'Recoger la mochila y el abrigo al llegar del cole',s:1,d:[1,2,3,4,5],sl:'t',n:'De lunes a viernes'},
+{id:'deberes',e:'✏️',t:'Hacer los deberes',s:2,d:ALL,sl:'t'},
+{id:'leer',e:'📖',t:'Leer 15 minutos',s:2,d:ALL,sl:'t'},
+{id:'ayudar',e:'🤝',t:'Ayudar a {k2}',s:2,d:ALL,sl:'t'},
+{id:'plantas',e:'🪴',t:'Regar las plantas con {k2}',s:1,d:[3,6],sl:'t',n:'Miércoles y sábado'},
+{id:'cuarto',e:'🧩',t:'Ordenar el cuarto de juegos',s:2,d:ALL,sl:'t'},
+{id:'cubiertos',e:'🍴',t:'Vaciar los cubiertos del lavavajillas',s:1,d:ALL,sl:'t'},
+{id:'ropalimpia',e:'👚',t:'Guardar su ropa limpia',s:2,d:ALL,sl:'t',n:'Doblarla y meterla en el armario'},
+{id:'salon',e:'🛋️',t:'Recoger el salón todos juntos',s:2,d:ALL,sl:'n',team:1,n:'Misión en equipo con {k2}'},
+{id:'cena',e:'🥗',t:'Ayudar a hacer la cena',s:2,d:ALL,sl:'n'},
+{id:'manos',e:'🧼',t:'Lavarse las manos antes de comer',s:1,d:ALL,sl:'n'},
+{id:'sentado',e:'🪑',t:'Comer sentada sin levantarse',s:1,d:ALL,sl:'n'},
+{id:'mesa',e:'🍽️',t:'Poner o quitar la mesa',s:2,d:ALL,sl:'n'},
+{id:'ducha',e:'🚿',t:'Ducharse sola',s:2,d:ALL,sl:'n'},
+{id:'ropa',e:'👕',t:'Preparar la ropa de mañana',s:1,d:ALL,sl:'n'},
+{id:'mochila',e:'🎒',t:'Preparar la mochila del cole',s:1,d:[0,1,2,3,4],sl:'n',n:'De domingo a jueves'},
+{id:'dientesn',e:'🪥',t:'Lavarse los dientes',s:1,d:ALL,sl:'n'}],
+k2:[
+{id:'dientes',e:'🪥',t:'Dientes',s:1,d:ALL,sl:'m'},
+{id:'vestirse',e:'👟',t:'Vestirse y peinarse',s:2,d:ALL,sl:'m'},
+{id:'cama',e:'🛏️',t:'Hacer la cama',s:1,d:ALL,sl:'m'},
+{id:'llegar',e:'🧥',t:'Mochila y abrigo',s:1,d:[1,2,3,4,5],sl:'t'},
+{id:'deberes',e:'✏️',t:'Deberes',s:2,d:ALL,sl:'t'},
+{id:'leer',e:'📖',t:'Leer 15 minutos',s:2,d:ALL,sl:'t'},
+{id:'ropalimpia',e:'👕',t:'Guardar ropa',s:1,d:ALL,sl:'t'},
+{id:'juguetes',e:'🧸',t:'Juguetes',s:2,d:ALL,sl:'t'},
+{id:'plantas',e:'🪴',t:'Plantas',s:1,d:[3,6],sl:'t'},
+{id:'cuarto',e:'🧩',t:'Cuarto de juegos',s:2,d:ALL,sl:'t'},
+{id:'salon',e:'🛋️',t:'Salón juntos',s:2,d:ALL,sl:'n',team:1},
+{id:'manos',e:'🧼',t:'Manos',s:1,d:ALL,sl:'n'},
+{id:'servilletas',e:'🧻',t:'Servilletas',s:1,d:ALL,sl:'n'},
+{id:'sentado',e:'🪑',t:'Comer sentado',s:1,d:ALL,sl:'n'},
+{id:'gracias',e:'🙏',t:'Por favor y gracias',s:1,d:ALL,sl:'n'},
+{id:'plato',e:'🍽️',t:'Plato',s:1,d:ALL,sl:'n'},
+{id:'cesto',e:'🧺',t:'Ropa al cesto',s:1,d:ALL,sl:'n'},
+{id:'pijama',e:'🌙',t:'Pijama',s:1,d:ALL,sl:'n'},
+{id:'mochila',e:'🎒',t:'Mochila del cole',s:1,d:[0,1,2,3,4],sl:'n'},
+{id:'dientesn',e:'🪥',t:'Dientes',s:1,d:ALL,sl:'n'}]};
+const RUSH={id:'rush',e:'⏱️',t:'Happy Rush',s:2};
+const JOBS=[{e:'🧸',t:'Recoger los juguetes del salón',sh:'Juguetes'},{e:'🥤',t:'Llevar platos y vasos a la cocina',sh:'Platos y vasos'},{e:'🧽',t:'Limpiar la mesa',sh:'Mesa'},{e:'👟',t:'Colocar zapatos y abrigos',sh:'Zapatos'}];
+const PRIZES=[{id:'cena',e:'🍕',t:'Elegir la cena',c:40},{id:'desayuno',e:'🥞',t:'Desayuno especial a tu elección',c:40},{id:'juegos',e:'🎲',t:'Noche de juegos de mesa (eliges el juego)',c:80},{id:'peli',e:'🍿',t:'Peli en casa con palomitas (eliges la peli)',c:100},{id:'sabado',e:'🗺️',t:'Elegir el plan del sábado',c:150},{id:'cine',e:'🎬',t:'Ir al cine',c:250}];
+const LEVELS=[[0,'Huevo'],[20,'Dragoncito bebé'],[60,'Dragoncito'],[130,'Dragón joven'],[250,'Gran dragón'],[400,'Dragón legendario']];
+const STOPS=[[0,'Casa del árbol','🏡'],[25,'Bosque encantado','🌲'],[70,'Lago de cristal','💧'],[140,'Montaña de las nubes','⛰️'],[240,'Volcán dormido','🌋'],[380,'Castillo de las estrellas','🏰']];
+const AVATARS=['🦊','🐼','🐰','🐯','🦄','🐧','🐨','🐸','🐵','🐻','🦁','🐶','🐱','🐢','🦉','🐙','🦖','🐝'];
+const WHO={todos:['Todos','#0f7c63'],k1:['{k1}','#ef5b45'],k2:['{k2}','#2f7ae5'],mama:['Mamá','#9b4de0'],papa:['Papá','#d98200']};
+const DN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const DEFMENU={1:{n:'Salmón al horno con patatas',i:'salmón, patatas, limón'},2:{n:'Tortilla de patatas y ensalada',i:'huevos, patatas, cebolla, lechuga, tomates'},3:{n:'Pasta al pesto',i:'pasta, pesto, queso rallado'},4:{n:'Hamburguesas caseras',i:'carne picada, pan de hamburguesa, lonchas de queso, tomates'},5:{n:'Pizza casera',i:'masa de pizza, tomate frito, mozzarella, jamón york'},6:{n:'Crema de verduras y huevo',i:'calabacín, puerro, zanahorias, huevos'},0:{n:'Cena libre',i:''}};
+
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const ssGet=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}};
+const ssSet=(k,v)=>{try{if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>key(new Date());
+const parseK=k=>{const a=k.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const fmtLong=d=>cap(d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}));
+const diffDays=k=>Math.round((parseK(k)-parseK(today()))/864e5);
+const hash=s=>{let h=5381;for(const c of 'fs'+s)h=((h<<5)+h+c.charCodeAt(0))|0;return String(h)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const N=k=>String((S&&S.names||{})[k]||'').trim()||(k==='k1'?'Mayor':'Peque');
+const NE=k=>esc(N(k));
+const tx=v=>String(v||'').replace(/\{k1\}/g,N('k1')).replace(/\{k2\}/g,N('k2'));
+const famName=()=>String((S&&S.names||{}).fam||'').trim()||'FamilyStars';
+const needSetup=()=>!S.names||!String(S.names.k1||'').trim()||!String(S.names.k2||'').trim();
+
+function blank(){return {v:2,ts:0,pin:null,dragon:null,bonus:0,kids:{k1:{bal:0,earned:0},k2:{bal:0,earned:0}},avatar:{},log:{},teams:{},reqs:[],hist:[],events:[],pen:[],menu:clone(DEFMENU),shop:[],seeded:0,names:null}}
+function rekey(x){if(!x.kids)return;const ks=Object.keys(x.kids).filter(k=>!/^k[12]$/.test(k));if(ks.length!==2)return;const M={[ks[0]]:'k1',[ks[1]]:'k2'};const R=o=>{if(!o)return;for(const k of ks)if(o[k]!==undefined){o[M[k]]=o[k];delete o[k]}};R(x.kids);R(x.avatar);
+for(const d in (x.log||{})){const L=x.log[d],n={};for(const kk in L){const i=kk.indexOf(':'),k=kk.slice(0,i);n[(M[k]||k)+kk.slice(i)]=L[kk]}x.log[d]=n}
+for(const a of ['reqs','pen'])(x[a]||[]).forEach(r=>{if(M[r.k])r.k=M[r.k]});(x.events||[]).forEach(e=>{if(M[e.w])e.w=M[e.w]})}
+function migrate(x){const b=blank();if(!x||typeof x!=='object')return b;rekey(x);for(const k in b)if(x[k]===undefined||x[k]===null&&k!=='pin'&&k!=='dragon')x[k]=b[k];x.v=2;return x}
+let S=null;
+try{S=JSON.parse(document.getElementById('state').textContent)}catch(e){}
+S=migrate(S);
+if(!window.claude){const L=lsGet('fs-state');if(L){try{const x=JSON.parse(L);if(x&&x.v&&(x.ts||0)>=(S.ts||0))S=migrate(x)}catch(e){}}}
+function seed(){if(S.seeded)return;const n=new Date(),y=n.getFullYear();
+const xm=key(new Date(y,11,25))>=today()?y:y+1,ry=key(new Date(y,0,6))>=today()?y:y+1;
+S.events.push({id:uid(),t:'Navidad',d:xm+'-12-25',h:'',w:'todos',cd:1},{id:uid(),t:'Reyes Magos',d:ry+'-01-06',h:'',w:'todos',cd:1});S.seeded=1}
+function prune(){const lim=key(addDays(new Date(),-14)),y=key(addDays(new Date(),-1));
+for(const k of Object.keys(S.log))if(k<lim)delete S.log[k];
+for(const k of Object.keys(S.teams))if(k<lim)delete S.teams[k];
+S.events=S.events.filter(e=>e.d>=y);S.hist=S.hist.slice(0,40);S.pen=S.pen.slice(0,40)}
+seed();prune();
+
+let tab=lsGet('fs-tab')||'k1';if(tab==='dragon')tab='aventura';if(!/^(k1|k2|aventura|premios|cal|menu|padres)$/.test(tab))tab='k1';
+let picker=null,calM=0,calSel=null,menuEdit=false;
+let art=null,dirty=false,timer=null;
+const unlocked=()=>Date.now()<Number(ssGet('fs-pu')||0);
+const unlock=()=>ssSet('fs-pu',String(Date.now()+15*60e3));
+const DB='https://familystars-ce17f-default-rtdb.europe-west1.firebasedatabase.app';
+const NEWURL='https://irisesteve-creator.github.io/familystars/';
+let FC=lsGet('fs-code'),FID=null,ETAG=lsGet('fs-etag'),SV=Number(lsGet('fs-sv')||0),pend=false,cloud='',offer=null;
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function setCode(c){FID=await sha('familystars:'+c);FC=c;lsSet('fs-code',c)}
+const famURL=()=>DB+'/fam/'+FID+'.json';
+async function remoteGet(){const r=await fetch(famURL(),{headers:{'X-Firebase-ETag':'true'},cache:'no-store'});if(!r.ok)throw new Error('http '+r.status);const et=r.headers.get('ETag');const j=await r.json();return {et,j}}
+function keepMeta(){lsSet('fs-sv',String(SV));if(ETAG)lsSet('fs-etag',ETAG)}
+function adopt(j,et){S=migrate(JSON.parse(j.s));prune();SV=j.v;ETAG=et;keepMeta();lsSet('fs-state',JSON.stringify(S))}
+function mergeLocal(R,L){for(const d in (L.log||{})){const l=L.log[d],r=R.log[d]||(R.log[d]={});for(const k in l)if(l[k]==='p'&&!r[k])r[k]='p'}
+for(const f of ['reqs','events','shop']){const have=new Set((R[f]||[]).map(x=>x.id));for(const x of (L[f]||[]))if(!have.has(x.id))R[f].push(x)}return R}
+function cloudText(){return !FID?'':cloud==='off'?'⚠️ Sin conexión: se guardará al volver':cloud==='sync'?'☁️ Guardando…':cloud==='ok'?'☁️ Guardado':''}
+function setCloud(c){cloud=c;if(!art)setSv(cloudText())}
+async function pull(){if(!FID||art||pend)return;try{const {et,j}=await remoteGet();if(j&&j.v>SV){adopt(j,et);render()}else{ETAG=et;keepMeta()}setCloud('ok')}catch(e){setCloud('off')}}
+let pushT=null;function schedPush(){pend=true;setCloud('sync');clearTimeout(pushT);pushT=setTimeout(push,700)}
+async function push(){if(!FID||art)return;try{
+const r=await fetch(famURL(),{method:'PUT',headers:{'if-match':ETAG||'null_etag','X-Firebase-ETag':'true'},body:JSON.stringify({v:SV+1,s:JSON.stringify(S)})});
+if(r.status===200){SV=SV+1;const et=r.headers.get('ETag');if(et)ETAG=et;else{const g=await remoteGet();ETAG=g.et}keepMeta();pend=false;setCloud('ok')}
+else if(r.status===412){const j=await r.json();const et=r.headers.get('ETag');pend=false;if(j&&j.s){const L=S;adopt(j,et);S=mergeLocal(S,L);lsSet('fs-state',JSON.stringify(S));render();schedPush()}else{ETAG=et;keepMeta();schedPush()}}
+else throw new Error('http '+r.status)}catch(e){setCloud('off')}}
+
+function buildDoc(){const j=JSON.stringify(S).replace(/</g,'\\u003c');
+return '<!DOCTYPE html><html lang="es"><head>'+HEAD+'<style id="css">'+CSS+'</style></head><body><div id="app"></div><script id="state" type="application/json">'+j+'<\/script><script id="code">'+CODE+'<\/script></body></html>'}
+function setSv(t){const e=document.getElementById('sv');if(e)e.textContent=t}
+function save(){S.ts=Date.now();lsSet('fs-state',JSON.stringify(S));if(FID&&!art)schedPush();if(art){dirty=true;clearTimeout(timer);setSv('Guardando…');timer=setTimeout(flush,1200)}}
+async function flush(){if(!art||!dirty)return;dirty=false;
+try{await art.publish(buildDoc())}catch(e){const m=String((e&&(e.code||e.message))||e);
+if(/not_granted|not_writer/.test(m))toast('Esta vista es solo de lectura: no se guardan cambios');else if(!/conflict/.test(m))toast('No se ha podido guardar. Inténtalo otra vez.')}
+setSv('')}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function addH(x){S.hist.unshift({t:Date.now(),x});S.hist=S.hist.slice(0,40)}
+
+const findT=(k,id)=>id==='rush'?RUSH:TASKS[k].find(t=>t.id===id);
+const status=(day,k,id)=>(S.log[day]||{})[k+':'+id];
+const tasksOn=(k,d)=>TASKS[k].filter(t=>t.d.includes(d.getDay()));
+const dayNo=d=>Math.round(parseK(key(d)).getTime()/864e5);
+const jobOf=(k,d)=>JOBS[(dayNo(d)+(k==='k2'?2:0))%JOBS.length];
+function pendingTasks(){const out=[];for(const day of Object.keys(S.log).sort().reverse())for(const [kk,v] of Object.entries(S.log[day]))if(v==='p'){const [k,id]=kk.split(':');const t=KIDS[k]&&findT(k,id);if(t)out.push({day,k,t})}return out}
+const pendingStars=k=>pendingTasks().filter(p=>p.k===k).reduce((a,p)=>a+p.t.s,0);
+const avail=k=>S.kids[k].bal-S.reqs.filter(r=>r.k===k).reduce((a,r)=>a+r.c,0);
+const XP=()=>S.kids.k1.earned+S.kids.k2.earned+S.bonus;
+const levelOf=xp=>{let l=0;LEVELS.forEach((L,i)=>{if(xp>=L[0])l=i});return l};
+function dayLabel(k){const n=diffDays(k);if(n===0)return 'Hoy';if(n===-1)return 'Ayer';if(n===1)return 'Mañana';return fmtLong(parseK(k))}
+function penToday(k){const d=today();return S.pen.filter(p=>p.k===k&&key(new Date(p.t))===d)}
+const ava=k=>S.avatar[k]||'';
+
+function approve(day,k,id){const t=findT(k,id),L=S.log[day];if(!t||!L||L[k+':'+id]!=='p')return;
+L[k+':'+id]='ok';S.kids[k].bal+=t.s;S.kids[k].earned+=t.s;addH(N(k)+': '+tx(t.t)+' (+'+t.s+')');
+if(t.team&&L['k1:salon']==='ok'&&L['k2:salon']==='ok'&&!S.teams[day]){S.teams[day]=1;S.bonus+=5;addH('Misión en equipo cumplida: +5 para el dragón')}}
+
+function dragonSVG(l){
+if(l===0)return `<svg class="drg" viewBox="0 0 200 200" width="220"><ellipse cx="100" cy="188" rx="52" ry="8" fill="rgba(0,0,0,.15)"/><path d="M100 28C142 28 162 100 162 130C162 166 134 186 100 186C66 186 38 166 38 130C38 100 58 28 100 28Z" fill="#fff4d6" stroke="#e3bd5c" stroke-width="4"/><circle cx="80" cy="88" r="11" fill="#4cc38a"/><circle cx="122" cy="120" r="15" fill="#4cc38a"/><circle cx="84" cy="152" r="9" fill="#4cc38a"/><circle cx="126" cy="68" r="7" fill="#4cc38a"/></svg>`;
+const g='#3fb67d',dk='#257d54',bl='#ffe08a',w=150+l*26;
+return `<svg class="drg" viewBox="0 0 200 200" width="${w}">
+<ellipse cx="100" cy="190" rx="60" ry="8" fill="rgba(0,0,0,.15)"/>
+${l>=3?`<path d="M64 112L14 66L30 112L8 118L58 136Z" fill="#8fe0b6" stroke="${dk}" stroke-width="3" stroke-linejoin="round"/><path d="M136 112L186 66L170 112L192 118L142 136Z" fill="#8fe0b6" stroke="${dk}" stroke-width="3" stroke-linejoin="round"/>`:''}
+<path d="M136 150Q186 166 180 118Q172 142 132 134Z" fill="${g}" stroke="${dk}" stroke-width="3"/><path d="M180 118L192 104L172 110Z" fill="#ffcf33"/>
+${l>=4?`<path d="M128 108l10-12 2 16zM138 122l13-9-2 16zM142 140l14-4-5 14z" fill="#ffcf33"/>`:''}
+<ellipse cx="100" cy="138" rx="44" ry="42" fill="${g}" stroke="${dk}" stroke-width="3"/>
+<ellipse cx="100" cy="148" rx="27" ry="28" fill="${bl}"/>
+<path d="M80 136h40M78 148h44M80 160h40" stroke="#e9c560" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="76" cy="178" rx="15" ry="9" fill="${g}" stroke="${dk}" stroke-width="3"/><ellipse cx="124" cy="178" rx="15" ry="9" fill="${g}" stroke="${dk}" stroke-width="3"/>
+<ellipse cx="62" cy="140" rx="8" ry="13" fill="${g}" stroke="${dk}" stroke-width="3" transform="rotate(25 62 140)"/><ellipse cx="138" cy="140" rx="8" ry="13" fill="${g}" stroke="${dk}" stroke-width="3" transform="rotate(-25 138 140)"/>
+${l>=2?`<path d="M76 54L68 26L92 46Z" fill="#ffcf33" stroke="#c99a00" stroke-width="2"/><path d="M124 54L132 26L108 46Z" fill="#ffcf33" stroke="#c99a00" stroke-width="2"/>`:''}
+<circle cx="100" cy="80" r="38" fill="${g}" stroke="${dk}" stroke-width="3"/>
+<ellipse cx="100" cy="97" rx="22" ry="14" fill="#62d097"/><circle cx="93" cy="94" r="2.5" fill="${dk}"/><circle cx="107" cy="94" r="2.5" fill="${dk}"/>
+<path d="M90 104q10 7 20 0" stroke="${dk}" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="85" cy="72" r="10" fill="#fff"/><circle cx="115" cy="72" r="10" fill="#fff"/><circle cx="87" cy="74" r="6" fill="#13221d"/><circle cx="113" cy="74" r="6" fill="#13221d"/><circle cx="89" cy="71" r="2" fill="#fff"/><circle cx="115" cy="71" r="2" fill="#fff"/>
+<ellipse cx="72" cy="90" rx="6" ry="4" fill="#ff9fb0" opacity=".8"/><ellipse cx="128" cy="90" rx="6" ry="4" fill="#ff9fb0" opacity=".8"/>
+${l>=5?`<path d="M78 46L82 26L92 38L100 20L108 38L118 26L122 46Z" fill="#ffcf33" stroke="#c99a00" stroke-width="2" stroke-linejoin="round"/>`:''}
+</svg>`}
+
+const MP=[[70,250],[190,185],[300,240],[400,125],[505,195],[565,70]];
+function stopOf(e){let i=0;STOPS.forEach((s,j)=>{if(e>=s[0])i=j});return i}
+function posOf(e){const i=stopOf(e);if(i>=STOPS.length-1)return MP[MP.length-1];const a=STOPS[i][0],b=STOPS[i+1][0],t=(e-a)/(b-a),p=MP[i],q=MP[i+1];return [p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]}
+function mapSVG(){
+const path='M'+MP.map(p=>p.join(' ')).join(' L');
+const stops=STOPS.map((s,i)=>{const [x,y]=MP[i];return `<g><circle cx="${x}" cy="${y}" r="27" fill="#fff" stroke="#c99a00" stroke-width="3"/><text x="${x}" y="${y+10}" font-size="28" text-anchor="middle">${s[2]}</text><text x="${i===STOPS.length-1?632:x}" y="${y+46}" font-size="14" font-weight="800" text-anchor="${i===STOPS.length-1?'end':'middle'}" fill="#13221d" stroke="#fff" stroke-width="4" paint-order="stroke">${s[1]}</text></g>`}).join('');
+const kids=KK.map((k,i)=>{const [x,y]=posOf(S.kids[k].earned),dx=i?16:-16;return `<g><circle cx="${x+dx}" cy="${y-38}" r="21" fill="#fff" stroke="${KIDS[k].color}" stroke-width="4"/><text x="${x+dx}" y="${y-30}" font-size="22" text-anchor="middle" font-weight="800" fill="${KIDS[k].color}">${ava(k)||esc(N(k).charAt(0))}</text></g>`}).join('');
+return `<svg class="map" viewBox="0 0 640 320" role="img" aria-label="Mapa de aventura con el avance de los niños">
+<rect width="640" height="320" fill="#9fdcf5"/><path d="M0 150 Q160 110 320 140 T640 120 V320 H0Z" fill="#8bd49a"/><path d="M0 210 Q200 180 360 215 T640 200 V320 H0Z" fill="#6cc47f"/>
+<ellipse cx="300" cy="262" rx="90" ry="24" fill="#5fb8e8" opacity=".9"/>
+<path d="M350 150 L400 70 L450 150Z" fill="#a7b4c2"/><path d="M385 95 L400 70 L415 95Z" fill="#fff"/>
+<path d="M470 225 L505 150 L540 225Z" fill="#9b6b52"/><path d="M497 165 Q505 140 513 165Z" fill="#ff8a3d"/>
+<circle cx="80" cy="60" r="26" fill="#ffe27a"/><ellipse cx="200" cy="60" rx="40" ry="14" fill="#fff" opacity=".8"/><ellipse cx="520" cy="40" rx="34" ry="12" fill="#fff" opacity=".8"/>
+<circle cx="150" cy="220" r="14" fill="#3e9e5a"/><circle cx="175" cy="232" r="12" fill="#3e9e5a"/><circle cx="215" cy="215" r="13" fill="#3e9e5a"/>
+<path d="${path}" fill="none" stroke="#fff3c4" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="${path}" fill="none" stroke="#e3bd5c" stroke-width="3" stroke-dasharray="6 10" stroke-linecap="round"/>
+${stops}${kids}</svg>`}
+
+function header(){const p=pendingTasks().length+S.reqs.length;
+const tabs=[['k1',N('k1')],['k2',N('k2')],['aventura','Aventura'],['premios','Premios'],['cal','Calendario'],['menu','Menú'],['padres','Padres']];
+return `<header><div class="top"><h1><span class="logo">★</span> ${esc(famName())}</h1><span class="date">${fmtLong(new Date())}</span><span id="sv" class="sv"></span></div><nav class="scroll">${tabs.map(([k,l])=>`<button data-a="tab" data-k="${k}" class="${tab===k?'on':''}">${esc(l)}${k==='padres'&&p?`<b class="badge">${p}</b>`:''}</button>`).join('')}</nav></header>`}
+
+function card(k,t,day,big){const s=status(day,k,t.id)||'';return `<button class="task ${s}" data-a="task" data-k="${k}" data-id="${t.id}" aria-pressed="${!!s}" aria-label="${esc(tx(t.t))}"><span class="em">${t.e}</span><span class="tt">${esc(tx(t.t))}${t.n&&!big?`<small>${esc(tx(t.n))}</small>`:''}</span><span class="ss">${'★'.repeat(t.s)}</span><span class="mk">${s==='ok'?'✓':s==='p'?'⏳':''}</span></button>`}
+function viewKid(k){const K=KIDS[k],day=today(),now=new Date(),list=tasksOn(k,now),pp=pendingStars(k),job=jobOf(k,now);
+const all=[...list,RUSH],done=all.filter(t=>status(day,k,t.id)).length,pt=penToday(k);
+const groups=SLOTS.map(([sl,lab,ic])=>{const ts=list.filter(t=>t.sl===sl);const n=ts.filter(t=>status(day,k,t.id)).length+(sl==='n'&&status(day,k,'rush')?1:0),tot=ts.length+(sl==='n'?1:0);
+const rush=sl==='n'?`<div class="rush"><span class="lab">AL TERMINAR DE CENAR · 10 minutos todos juntos</span>${card(k,{...RUSH,t:K.big?job.sh:'Happy Rush: '+job.t.charAt(0).toLowerCase()+job.t.slice(1),e:job.e},day,K.big)}<button class="go" data-a="rushgo">⏱️ Empezar 10 min</button></div>`:'';
+return `<h3 class="slot">${ic} ${lab} <span>${n} de ${tot}</span></h3><div class="grid${K.big?' big':''}">${rush}${ts.map(t=>card(k,t,day,K.big)).join('')}</div>`}).join('');
+return `<section class="kid" style="--kc:${K.color}"><button class="av${ava(k)?' emo':''}" data-a="pick" data-k="${k}" aria-label="Elegir personaje">${ava(k)||esc(N(k).charAt(0))}</button><div><h2>${NE(k)}</h2><p class="bal"><span class="star">★</span> ${S.kids[k].bal} <small>stars</small></p>${pp?`<p class="pp">+${pp} esperando a mamá o papá</p>`:''}${ava(k)?'':'<p class="mute" style="margin:0">Toca el círculo para elegir tu personaje</p>'}</div><div class="prog"><p>${done} de ${all.length} tareas hoy</p><div class="bar"><i style="width:${Math.round(done/all.length*100)}%"></i></div></div></section>
+${pt.length?`<div class="pen">😠 Hoy has perdido ${pt.reduce((a,p)=>a+(p.taken??p.n),0)} ★: ${[...new Set(pt.map(p=>esc(p.r).toLowerCase()))].join(', ')}</div>`:''}
+${groups}
+<p class="mute hint">Toca una tarea cuando la termines (⏳). Cuando mamá o papá la aprueben (✓), ganas las stars. Si te has equivocado, vuelve a tocarla.</p>`}
+
+function viewAdv(){
+let top;
+if(!S.dragon)top=`<section class="drag"><div class="stage">${dragonSVG(0)}</div><div class="card"><h2>¡Tenéis un huevo de dragón!</h2><p>Es de ${NE('k1')} y ${NE('k2')}, de los dos. Cada star que ganéis le ayudará a nacer y a crecer. Primero, ponedle nombre:</p><form id="fname" class="row"><input name="n" maxlength="20" required placeholder="Nombre del dragón" aria-label="Nombre del dragón"><button class="btn">Ponerle nombre</button></form></div></section>`;
+else{const xp=XP(),l=levelOf(xp),nx=LEVELS[l+1],pct=nx?Math.round((xp-LEVELS[l][0])/(nx[0]-LEVELS[l][0])*100):100;
+const d0=today(),d1=key(addDays(new Date(),-1));let food=0;
+for(const day of [d0,d1])for(const [kk,v] of Object.entries(S.log[day]||{}))if(v==='ok'){const [k,id]=kk.split(':');const t=KIDS[k]&&findT(k,id);if(t)food+=t.s}
+const mood=l===0?'El huevo se mueve… ¡está a punto de nacer!':food>=12?'¡Está feliz y con la barriga llena!':food>=5?'Está contento. ¡Un par de tareas más y estará feliz!':'Tiene un poco de hambre: cada tarea aprobada le da de comer.';
+const L=S.log[d0]||{},a=L['k1:salon'],b=L['k2:salon'];
+const team=S.teams[d0]?'¡Conseguida! +5 para el dragón 🎉':`${NE('k1')} ${a==='ok'?'✓':a==='p'?'⏳':'—'} · ${NE('k2')} ${b==='ok'?'✓':b==='p'?'⏳':'—'}`;
+top=`<section class="drag"><div class="stage" id="stage">${dragonSVG(l)}</div><div><h2 style="font-size:48px">${esc(S.dragon)}</h2><p class="lvl">${LEVELS[l][1]} · nivel ${l}</p><div class="bar"><i style="width:${pct}%"></i></div><p class="mute">${nx?`${xp} de ${nx[0]} puntos para ${l===0?'nacer':'ser '+nx[1].toLowerCase()}`:'¡Ha llegado al nivel máximo!'}</p><p class="mood">${mood}</p>
+<div class="row"><button class="btn" data-a="pet">Acariciar</button><button class="btn sec" data-a="play">Jugar</button></div>
+<div class="team">Misión en equipo de hoy: recoger juntos el salón por la noche (+5 extra).<br>${team}</div>
+<p class="mute">Cada star que ganan ${NE('k1')} y ${NE('k2')} es 1 punto para el dragón. Gastar stars en premios no le quita puntos.</p></div></section>`}
+const info=KK.map(k=>{const e=S.kids[k].earned,i=stopOf(e),nx=STOPS[i+1];return `<div style="--kc:${KIDS[k].color}"><b>${ava(k)||'⭐'}</b><span><strong>${NE(k)}</strong> está en ${STOPS[i][1].charAt(0).toLowerCase()+STOPS[i][1].slice(1)}.<br><span class="mute">${nx?`Le faltan ${nx[0]-e} ★ para llegar a ${nx[1].charAt(0).toLowerCase()+nx[1].slice(1)}.`:'¡Ha llegado al final del mapa!'}</span></span></div>`}).join('');
+return top+`<div class="card"><div class="sec-h"><h2>Mapa de aventura</h2></div>${mapSVG()}<div class="mapinfo">${info}</div><p class="mute">Cada star ganada os hace avanzar por el mapa. Gastarlas en premios no os hace retroceder.</p></div>`}
+
+function viewPrizes(){const cards=PRIZES.map(p=>`<div class="card prize"><span class="pe">${p.e}</span><h3>${p.t}</h3><p class="cost">★ ${p.c}</p>${KK.map(k=>{const a=avail(k),ok=a>=p.c,pc=Math.min(100,Math.round(Math.max(0,a)/p.c*100));return `<div class="pk" style="--kc:${KIDS[k].color}"><span>${NE(k)}</span><div class="bar sm"><i style="width:${pc}%"></i></div><button class="btn sm" data-a="req" data-k="${k}" data-p="${p.id}" ${ok?'':'disabled'}>${ok?'¡Lo quiero!':'Faltan '+(p.c-a)}</button></div>`}).join('')}</div>`).join('');
+const rq=S.reqs.length?`<div class="card"><h3>Pedidos esperando a mamá o papá</h3>${S.reqs.map(r=>{const p=PRIZES.find(x=>x.id===r.p);return `<div class="li" style="--kc:${KIDS[r.k].color}"><span class="dot"></span><span class="grow"><b>${NE(r.k)}</b>: ${p?p.t:''} (★ ${r.c})</span></div>`}).join('')}</div>`:'';
+return `<div class="sec-h"><h2>Premios</h2><span class="mute">${NE('k1')} ★ ${avail('k1')} · ${NE('k2')} ★ ${avail('k2')} disponibles</span></div><div class="prizes">${cards}</div>${rq}`}
+
+function evRow(e,u){const w=WHO[e.w]||WHO.todos;return `<div class="ev-i" style="--kc:${w[1]}"><span class="h">${e.h?esc(e.h):'—'}</span><span class="grow"><b>${esc(e.t)}</b><br><small>${esc(tx(w[0]))}</small></span>${u?`<button class="x" data-a="del" data-id="${esc(e.id)}" aria-label="Borrar">×</button>`:''}</div>`}
+const evSort=(a,b)=>(a.d+(a.h||'99')).localeCompare(b.d+(b.h||'99'));
+function viewCal(){const d0=today(),u=unlocked(),now=new Date(),base=new Date(now.getFullYear(),now.getMonth()+calM,1),sel=calSel||d0;
+const cds=S.events.filter(e=>e.cd&&e.d>=d0).sort(evSort).slice(0,4).map(e=>{const n=diffDays(e.d),w=WHO[e.w]||WHO.todos;return `<div class="cd" style="--kc:${w[1]}"><b>${esc(e.t)}</b><span>${n===0?'¡Es hoy!':n===1?'¡Mañana!':'Faltan '+n+' días'}</span><small>${fmtLong(parseK(e.d))}</small></div>`}).join('');
+const off=(base.getDay()+6)%7,dim=new Date(base.getFullYear(),base.getMonth()+1,0).getDate();
+let cells=['L','M','X','J','V','S','D'].map(x=>`<div class="wd">${x}</div>`).join('');
+for(let i=0;i<off;i++)cells+='<div class="dc out"></div>';
+for(let d=1;d<=dim;d++){const k=key(new Date(base.getFullYear(),base.getMonth(),d)),ev=S.events.filter(e=>e.d===k).sort(evSort);
+cells+=`<button class="dc${k===d0?' today':''}${k===sel?' sel':''}" data-a="calday" data-d="${k}" aria-label="${fmtLong(parseK(k))}, ${ev.length} planes"><span class="n">${d}</span>${ev.slice(0,2).map(e=>`<span class="e" style="--kc:${(WHO[e.w]||WHO.todos)[1]}">${esc(e.t)}</span>`).join('')}${ev.length>2?`<span class="more">+${ev.length-2}</span>`:''}</button>`}
+const selEv=S.events.filter(e=>e.d===sel).sort(evSort);
+const up=S.events.filter(e=>e.d>=d0&&diffDays(e.d)<=60).sort(evSort);let upH='',cur='';
+for(const e of up){if(e.d!==cur){cur=e.d;upH+=`<h3 class="day${e.d===d0?' today':''}">${dayLabel(e.d)}</h3>`}upH+=evRow(e,u)}
+return `${cds?`<div class="cds">${cds}</div>`:''}
+<div class="card"><div class="mh"><button class="x" data-a="calprev" aria-label="Mes anterior">‹</button><h2>${base.toLocaleDateString('es-ES',{month:'long',year:'numeric'})}</h2>${calM?'<button class="btn sm sec" data-a="caltoday">Hoy</button>':''}<button class="x" data-a="calnext" aria-label="Mes siguiente">›</button></div><div class="month">${cells}</div>
+<h3 class="day">${dayLabel(sel)}</h3>${selEv.map(e=>evRow(e,u)).join('')||'<p class="mute">No hay nada apuntado este día.</p>'}</div>
+<div class="card"><div class="sec-h"><h2>Añadir al calendario</h2></div><form id="fev" class="ev"><input class="t" name="t" maxlength="60" required placeholder="¿Qué es? (p. ej., cumple de Lucía)" aria-label="Qué es"><input type="date" name="d" required value="${sel>=d0?sel:d0}" aria-label="Día"><input type="time" name="h" aria-label="Hora"><div class="who">${Object.entries(WHO).map(([k,v],i)=>`<label style="--kc:${v[1]}"><input type="radio" name="w" value="${k}" ${i===0?'checked':''}>${esc(tx(v[0]))}</label>`).join('')}<label style="--kc:var(--ink)"><input type="checkbox" name="cd" value="1">Cuenta atrás</label></div><button class="btn">Añadir</button></form></div>
+<div class="sec-h"><h2>Lo que viene</h2>${u?'':'<span class="mute">Para borrar, entra antes en Padres.</span>'}</div>${upH||'<p class="mute">No hay nada apuntado en los próximos dos meses.</p>'}`}
+
+const ings=s=>String(s||'').split(',').map(x=>x.trim()).filter(Boolean);
+function viewMenu(){const d=new Date().getDay(),m=S.menu,tn=m[d]||{n:''};const order=[1,2,3,4,5,6,0];
+const week=order.map(i=>`<div class="wk${i===d?' today':''}"><span class="dn">${DN[i]}</span><span><b>${esc((m[i]||{}).n||'Sin decidir')}</b>${(m[i]||{}).i?`<small>${esc(m[i].i)}</small>`:''}</span></div>`).join('');
+const edit=menuEdit&&unlocked()?`<form id="fmenu"><p class="mute">Escribe la cena y, separados por comas, los ingredientes que hay que comprar.</p>${order.map(i=>`<div class="mrow"><b>${DN[i]}</b><input name="n${i}" maxlength="50" value="${esc((m[i]||{}).n||'')}" aria-label="Cena del ${DN[i]}" placeholder="Cena"><input name="i${i}" maxlength="160" value="${esc((m[i]||{}).i||'')}" aria-label="Ingredientes del ${DN[i]}" placeholder="Ingredientes, separados por comas"></div>`).join('')}<div class="row"><button class="btn">Guardar menú</button><button type="button" class="btn sec" data-a="menucancel">Cancelar</button></div></form>`:week+`<div class="row"><button class="btn sec" data-a="menuedit">Editar menú</button>${S.menuMine?'':'<span class="mute">Es un menú de ejemplo: cámbialo cuando quieras.</span>'}</div>`;
+const pend=S.shop.filter(x=>!x.done).length;
+const shop=S.shop.map(x=>`<div class="si${x.done?' done':''}"><button class="ck" data-a="shop" data-id="${esc(x.id)}" aria-pressed="${!!x.done}"><span class="box">${x.done?'✓':''}</span><span>${esc(x.t)}</span></button><button class="x" data-a="shopdel" data-id="${esc(x.id)}" aria-label="Quitar">×</button></div>`).join('')||'<p class="mute">La lista está vacía.</p>';
+return `<div class="tonight"><span class="big">🍽️</span><div><small>HOY SE CENA</small><h2>${esc(tn.n||'Sin decidir')}</h2></div></div>
+<div class="two"><div class="card"><div class="sec-h"><h2>Menú de la semana</h2></div>${edit}</div>
+<div class="card"><div class="sec-h"><h2>Lista del súper</h2><span class="mute">${pend} por comprar</span></div><form id="fshop" class="shopadd"><input name="t" maxlength="40" required placeholder="Añadir: leche, pan…" aria-label="Añadir a la lista"><button class="btn">Añadir</button></form><div style="margin-top:10px">${shop}</div><div class="row"><button class="btn sec sm" data-a="shopfill">Llenar con el menú de la semana</button>${S.shop.some(x=>x.done)?'<button class="btn sec sm" data-a="shopclr">Quitar lo comprado</button>':''}</div></div></div>`}
+
+function viewParents(){
+if(!S.pin)return `<div class="card pinbox"><h2>Crear el PIN de padres</h2><p>Con este PIN aprobáis las tareas y los premios. Elegid 4 números.</p><form id="fpnew"><input name="a" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="PIN (4 números)" aria-label="PIN"><input name="b" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="Repite el PIN" aria-label="Repite el PIN"><button class="btn">Guardar PIN</button></form></div>`;
+if(!unlocked())return `<div class="card pinbox"><h2>Zona de padres</h2><form id="fpin"><input name="a" type="password" inputmode="numeric" maxlength="4" required placeholder="PIN" aria-label="PIN" autocomplete="off"><button class="btn">Entrar</button></form></div>`;
+const pt=pendingTasks(),dk=today();
+const tasks=pt.length?pt.map(p=>`<div class="li" style="--kc:${KIDS[p.k].color}"><span class="dot"></span><span style="font-size:28px">${p.t.e}</span><span class="grow"><b>${NE(p.k)}</b>: ${esc(tx(p.t.t))}<br><span class="mute">${dayLabel(p.day)} · ★ ${p.t.s}</span></span><button class="btn sm" data-a="ok" data-d="${p.day}" data-k="${p.k}" data-id="${p.t.id}">Aprobar</button><button class="btn sm sec" data-a="no" data-d="${p.day}" data-k="${p.k}" data-id="${p.t.id}">No</button></div>`).join(''):'<p class="mute">No hay tareas pendientes.</p>';
+const reqs=S.reqs.length?S.reqs.map(r=>{const p=PRIZES.find(x=>x.id===r.p);return `<div class="li" style="--kc:${KIDS[r.k].color}"><span class="dot"></span><span style="font-size:28px">${p?p.e:''}</span><span class="grow"><b>${NE(r.k)}</b>: ${p?p.t:''} (★ ${r.c})</span><button class="btn sm" data-a="rok" data-id="${r.id}">Dárselo</button><button class="btn sm sec" data-a="rno" data-id="${r.id}">No</button></div>`}).join(''):'<p class="mute">Nadie ha pedido un premio.</p>';
+const tp=S.pen.filter(p=>key(new Date(p.t))===dk);
+const pen=`<div class="card"><div class="sec-h"><h2>Quitar stars</h2></div><p class="mute">Si se portan mal o se pelean. Lo verán en su pestaña durante el día. No baja de 0 ni les hace retroceder en el mapa o en el dragón.</p><form id="fpen"><div class="chips">${[['k1',N('k1')],['k2',N('k2')],['ambos','Los dos']].map(([v,l],i)=>`<label><input type="radio" name="k" value="${v}" ${i===0?'checked':''}>${esc(l)}</label>`).join('')}</div><div class="chips">${['Pelearse','Pegar','Mentir','Portarse mal','No hacer caso','Contestar mal'].map((r,i)=>`<label><input type="radio" name="r" value="${r}" ${i===0?'checked':''}>${r}</label>`).join('')}<label><input type="radio" name="r" value="_otro">Otro</label></div><input name="o" maxlength="40" placeholder="Si es otro motivo, escríbelo aquí" aria-label="Otro motivo"><div class="row">${[1,2,3,5].map(n=>`<button class="btn sm" name="n" value="${n}" style="background:#c2412d">−${n} ★</button>`).join('')}</div></form>${tp.length?'<h3 style="margin-top:10px">Quitadas hoy</h3>'+tp.map(p=>`<div class="li" style="--kc:${KIDS[p.k].color}"><span class="dot"></span><span class="grow"><b>${NE(p.k)}</b>: −${p.taken??p.n} ★ · ${esc(p.r)}</span><button class="btn sm sec" data-a="undopen" data-id="${esc(p.id)}">Devolver</button></div>`).join(''):''}</div>`;
+const adj=KK.map(k=>`<div class="adj" style="--kc:${KIDS[k].color}"><b>${NE(k)}</b><span>★ ${S.kids[k].bal}</span><button class="btn sm sec" data-a="adj" data-k="${k}" data-n="-1">−1</button><button class="btn sm sec" data-a="adj" data-k="${k}" data-n="1">+1</button><button class="btn sm sec" data-a="adj" data-k="${k}" data-n="5">+5</button></div>`).join('');
+const hist=S.hist.slice(0,15).map(h=>`<div class="li"><span class="mute" style="min-width:110px">${new Date(h.t).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span><span class="grow">${esc(h.x)}</span></div>`).join('')||'<p class="mute">Aún no hay movimientos.</p>';
+const bak=art?'':`<div class="card"><div class="sec-h"><h2>Copia de seguridad</h2></div><p class="mute">Todo se guarda solo en esta tablet. Guarda una copia de vez en cuando (por ejemplo, cada mes) por si se borran los datos del navegador o cambiáis de tablet.</p><div class="row"><button class="btn" data-a="bak">Guardar copia</button><label class="btn sec" style="display:inline-flex;align-items:center">Recuperar copia<input id="fimp" type="file" accept=".json,application/json" hidden></label></div>${S.lastBak?`<p class="mute">Última copia: ${new Date(S.lastBak).toLocaleDateString('es-ES')}</p>`:''}</div>`;
+return `<div class="card"><div class="sec-h"><h2>Tareas por aprobar</h2>${pt.length>1?'<button class="btn sm" data-a="okall">Aprobar todas</button>':''}</div>${tasks}</div>
+<div class="card"><div class="sec-h"><h2>Premios pedidos</h2></div>${reqs}</div>${pen}
+<div class="card"><div class="sec-h"><h2>Ajustar stars</h2></div><p class="mute">Para corregir errores o dar un extra. No cambia el dragón ni el mapa.</p>${adj}</div>
+<div class="card"><div class="sec-h"><h2>Últimos movimientos</h2></div>${hist}</div>${cloudCard()}${bak}
+<div class="card"><div class="sec-h"><h2>Nombres</h2></div><p class="mute">Se guardan solo en este aparato.</p>${namesForm('fnames','Guardar nombres')}</div>
+<div class="card pinbox"><div class="sec-h"><h2>Cambiar PIN</h2></div><form id="fpnew"><input name="a" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="Nuevo PIN" aria-label="Nuevo PIN"><input name="b" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="Repite el PIN" aria-label="Repite el PIN"><button class="btn sec">Cambiar PIN</button></form><p><button class="btn sec" data-a="lock">Salir de la zona de padres</button></p></div>`}
+
+function namesForm(id,btn){const n=S.names||{};return `<form id="${id}" class="pinbox" style="display:grid;gap:10px"><label>Nombre de la familia<input name="fam" maxlength="40" value="${esc(n.fam||'')}" placeholder="Ej.: Family García Star"></label><label>Nombre del mayor (lee solo)<input name="k1" maxlength="20" required value="${esc(n.k1||'')}"></label><label>Nombre del pequeño (dibujos grandes)<input name="k2" maxlength="20" required value="${esc(n.k2||'')}"></label><button class="btn">${btn}</button></form>`}
+function viewSetup(){const n=S.names||{};return `<div class="card"><h2>¡Bienvenidos!</h2>
+<form id="fsetup" class="pinbox" style="display:grid;gap:10px">
+<label><b>Código de la familia</b><input name="code" maxlength="40" autocomplete="off" value="${esc(FC||'')}" placeholder="Mínimo 6 letras o números"></label>
+<p class="mute" style="margin:0">Es la llave de vuestros datos: el mismo en todos vuestros aparatos. Si ya lo usáis en otro aparato, escribidlo y no hace falta nada más. Apuntadlo en un sitio seguro: si se pierde, no se pueden recuperar los datos.</p>
+<p style="margin:8px 0 0"><b>¿Primera vez?</b> Escribid también los nombres:</p>
+<label>Nombre de la familia<input name="fam" maxlength="40" value="${esc(n.fam||'')}" placeholder="Ej.: Family García Star"></label>
+<label>Nombre del mayor (lee solo)<input name="k1" maxlength="20" value="${esc(n.k1||'')}"></label>
+<label>Nombre del pequeño (dibujos grandes)<input name="k2" maxlength="20" value="${esc(n.k2||'')}"></label>
+<button class="btn">Empezar</button></form>
+<p class="mute">¿Sin código? Escribid solo los nombres y los datos se guardarán únicamente en este aparato.</p></div>`}
+function movedBanner(){if(!NEWURL||!/netlify\.app$/.test(location.hostname))return '';return `<div class="team" style="background:#fde8e4;color:#8a2414">📦 La app se ha mudado a <b>${esc(NEWURL)}</b>. Para llevaros vuestros datos: entrad en Padres → «Guardar en internet» y poned un código de familia. Después abrid la nueva dirección y escribid el mismo código.</div>`}
+function cloudCard(){if(art)return '';
+if(offer)return `<div class="card"><div class="sec-h"><h2>Guardar en internet</h2></div><p>Con ese código ya hay datos guardados en internet. ¿Cuáles queréis usar?</p><div class="row"><button class="btn" data-a="cloudtake">Usar los de internet</button><button class="btn sec" data-a="cloudput">Subir los de este aparato</button><button class="btn sec" data-a="cloudcancel">Cancelar</button></div><p class="mute">«Subir los de este aparato» sustituye lo que haya en internet.</p></div>`;
+if(FC)return `<div class="card"><div class="sec-h"><h2>Guardar en internet</h2><span class="mute">${esc(cloudText())}</span></div><p>Este aparato guarda en internet con el código <b>${esc(FC.slice(0,2))}${'•'.repeat(Math.max(0,FC.length-2))}</b>. Todos los aparatos con el mismo código ven y marcan lo mismo.</p><div class="row"><button class="btn sec" data-a="cloudnow">Actualizar ahora</button><button class="btn sec" data-a="cloudoff">Desconectar este aparato</button></div></div>`;
+return `<div class="card"><div class="sec-h"><h2>Guardar en internet</h2></div><p>Ahora los datos están solo en este aparato. Con un código de familia se guardan en internet: si cambiáis de tablet o la abrís en el móvil, escribís el mismo código y aparece todo.</p><form id="fcloud" class="pinbox" style="display:grid;gap:10px"><input name="code" maxlength="40" autocomplete="off" placeholder="Código de la familia (mínimo 6)"><button class="btn">Guardar en internet</button></form></div>`}
+function pickerHTML(){const k=picker;return `<div class="modal" data-a="closepick"><div class="sheet" data-a="noop" role="dialog" aria-label="Elegir personaje"><div class="sec-h"><h2>${NE(k)}, elige tu personaje</h2><button class="x" data-a="closepick" aria-label="Cerrar">×</button></div><div class="avgrid">${AVATARS.map(a=>`<button data-a="ava" data-v="${a}" class="${ava(k)===a?'on':''}">${a}</button>`).join('')}</div></div></div>`}
+
+function rushState(){try{return JSON.parse(ssGet('fs-rush')||'null')}catch(e){return null}}
+function rushLeft(r){return r.run?Math.max(0,r.end-Date.now()):r.rem}
+const mmss=ms=>{const s=Math.ceil(ms/1000);return pad(Math.floor(s/60))+':'+pad(s%60)};
+function timerHTML(){const r=rushState();if(!r)return '';const now=new Date(),d=today(),fin=r.fin||rushLeft(r)<=0;
+const jobs=KK.map(k=>{const j=jobOf(k,now),s=status(d,k,'rush');return fin?`<button class="job${s?' done':''}" data-a="task" data-k="${k}" data-id="rush"><span class="a">${ava(k)||j.e}</span><span>${NE(k)}<br><small>${s?'¡Hecho! ⏳ falta que lo aprueben':'Toca si lo has terminado'}</small></span></button>`:`<div class="job"><span class="a">${j.e}</span><span>${NE(k)}<br><small>${j.t}</small></span></div>`}).join('')+(fin?'':'<div class="job"><span class="a">🧑‍🍳</span><span>Mamá y papá<br><small>Recoger la cocina</small></span></div>');
+return `<div class="timer" role="dialog" aria-label="Happy Rush"><h2>${fin?'¡Tiempo! 🎉':'Happy Rush'}</h2>${fin?'':`<div class="clock" id="rt">${mmss(rushLeft(r))}</div>`}<div class="jobs">${jobs}</div><div class="row">${fin?'<button class="btn" data-a="rushstop">Cerrar</button>':`${r.run?'<button class="btn" data-a="rushpause">Pausa</button>':'<button class="btn" data-a="rushres">Seguir</button>'}<button class="btn sec" data-a="rushstop">Terminar</button>`}</div></div>`}
+let actx=null;
+function beep(){try{if(!actx)return;[0,.35,.7].forEach(t=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.25,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+t+.3);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.3)})}catch(e){}}
+
+const VIEWS={k1:()=>viewKid('k1'),k2:()=>viewKid('k2'),aventura:viewAdv,premios:viewPrizes,cal:viewCal,menu:viewMenu,padres:viewParents};
+function render(){document.title=famName();document.getElementById('app').innerHTML=header()+'<main>'+(movedBanner()+(needSetup()?viewSetup():(VIEWS[tab]||VIEWS.k1)()))+'</main>'+(picker?pickerHTML():'')+timerHTML();if(dirty&&art)setSv('Guardando…');else if(!art)setSv(cloudText())}
+
+function fx(chars){const st=document.getElementById('stage');if(!st)return null;
+for(let i=0;i<6;i++){const s=document.createElement('span');s.className='fx';s.textContent=chars[i%chars.length];s.style.left=(20+Math.random()*60)+'%';s.style.bottom=(30+Math.random()*30)+'%';s.style.animationDelay=(i*.12)+'s';st.appendChild(s);setTimeout(()=>s.remove(),2200)}
+return st.querySelector('svg')}
+
+async function setupSubmit(fd){const code=String(fd.get('code')||'').trim(),g=k=>String(fd.get(k)||'').trim().slice(0,k==='fam'?40:20);
+const names={fam:g('fam'),k1:g('k1'),k2:g('k2')};
+if(code&&code.length<6){toast('El código tiene que tener al menos 6 letras o números');return}
+if(!code){if(!names.k1||!names.k2){toast('Escribid el código o los nombres de los dos');return}S.names=names;render();save();return}
+try{await setCode(code);setCloud('sync');const {et,j}=await remoteGet();
+if(j&&j.s){adopt(j,et);setCloud('ok');toast('¡Datos recuperados!');render();return}
+if(!names.k1||!names.k2){toast('No hay datos con ese código. Si es la primera vez, escribid también los nombres.');FID=null;FC=null;lsSet('fs-code','');setCloud('');return}
+S.names=names;SV=0;ETAG=et||'null_etag';keepMeta();render();save();toast('¡Listo! Guardado en internet')}
+catch(e){FID=null;FC=null;lsSet('fs-code','');setCloud('');toast('No hay conexión a internet. Inténtalo de nuevo.')}}
+async function cloudSubmit(code){if(code.length<6){toast('El código tiene que tener al menos 6 letras o números');return}
+try{await setCode(code);const {et,j}=await remoteGet();if(j&&j.s){offer={j,et};render();return}SV=0;ETAG=et||'null_etag';keepMeta();render();save();toast('Guardado en internet')}
+catch(e){FID=null;FC=null;lsSet('fs-code','');toast('No hay conexión a internet. Inténtalo de nuevo.')}}
+const PA=['ok','no','okall','rok','rno','adj','del','lock','undopen','bak','cloudtake','cloudput','cloudcancel','cloudoff','cloudnow'];
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=b.dataset.k,id=b.dataset.id,day=b.dataset.d;
+if(a==='noop')return;
+if(a==='tab'){tab=k;lsSet('fs-tab',k);picker=null;render();window.scrollTo(0,0);return}
+if(a==='pick'){picker=k;render();return}
+if(a==='closepick'){picker=null;render();return}
+if(a==='ava'){if(picker){S.avatar[picker]=b.dataset.v;addH(N(picker)+' elige personaje '+b.dataset.v);picker=null;render();save()}return}
+if(a==='pet'||a==='play'){const svg=fx(a==='pet'?['💚','💛','✨']:['⭐','✨','🎈']);if(svg){const c=a==='pet'?'wig':'jump';svg.classList.remove(c);void svg.getBoundingClientRect();svg.classList.add(c);setTimeout(()=>svg.classList.remove(c),800)}return}
+if(a==='rushgo'){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume()}catch(x){}ssSet('fs-rush',JSON.stringify({run:1,end:Date.now()+600e3}));render();return}
+if(a==='rushpause'){const r=rushState();if(r)ssSet('fs-rush',JSON.stringify({run:0,rem:rushLeft(r)}));render();return}
+if(a==='rushres'){const r=rushState();if(r)ssSet('fs-rush',JSON.stringify({run:1,end:Date.now()+r.rem}));render();return}
+if(a==='rushstop'){ssSet('fs-rush',null);render();return}
+if(a==='calprev'||a==='calnext'){calM+=a==='calnext'?1:-1;render();return}
+if(a==='caltoday'){calM=0;calSel=null;render();return}
+if(a==='calday'){calSel=day;render();return}
+if(a==='menuedit'){if(!unlocked()){toast('Para cambiar el menú hace falta el PIN de padres');tab='padres';render();return}menuEdit=true;render();return}
+if(a==='menucancel'){menuEdit=false;render();return}
+if(a==='task'){const d=today(),L=S.log[d]||(S.log[d]={}),kk=k+':'+id;
+if(L[kk]==='ok'){toast('¡Esta ya está aprobada!');return}
+if(L[kk]==='p')delete L[kk];else L[kk]='p';render();save();return}
+if(a==='req'){const p=PRIZES.find(x=>x.id===b.dataset.p);if(!p||avail(k)<p.c)return;S.reqs.push({id:uid(),k,p:p.id,c:p.c});addH(N(k)+' pide: '+p.t);toast('¡Pedido! Ahora mamá o papá tienen que darlo.');render();save();return}
+if(a==='shop'){const x=S.shop.find(i=>i.id===id);if(x)x.done=!x.done;render();save();return}
+if(a==='shopdel'){S.shop=S.shop.filter(i=>i.id!==id);render();save();return}
+if(a==='shopclr'){S.shop=S.shop.filter(i=>!i.done);render();save();return}
+if(a==='shopfill'){let n=0;const have=new Set(S.shop.filter(i=>!i.done).map(i=>i.t.toLowerCase()));for(const i of [1,2,3,4,5,6,0])for(const t of ings((S.menu[i]||{}).i))if(!have.has(t.toLowerCase())){have.add(t.toLowerCase());S.shop.push({id:uid(),t:cap(t),done:false});n++}toast(n?'Añadidos '+n+' ingredientes':'Ya estaba todo en la lista');render();if(n)save();return}
+if(PA.includes(a)&&!unlocked()){toast('Hace falta el PIN de padres');tab='padres';render();return}
+if(a==='ok')approve(day,k,id);
+if(a==='okall')pendingTasks().forEach(p=>approve(p.day,p.k,p.t.id));
+if(a==='no'){const L=S.log[day];if(L)delete L[k+':'+id]}
+if(a==='rok'){const r=S.reqs.find(x=>x.id===id);if(r&&S.kids[r.k].bal<r.c){toast('Ahora no tiene stars suficientes para este premio');return}if(r){S.kids[r.k].bal-=r.c;S.reqs=S.reqs.filter(x=>x!==r);const p=PRIZES.find(x=>x.id===r.p);addH(N(r.k)+' canjea '+(p?p.t:'')+' (−'+r.c+')')}}
+if(a==='rno')S.reqs=S.reqs.filter(x=>x.id!==id);
+if(a==='adj'){const n=Number(b.dataset.n);S.kids[k].bal=Math.max(0,S.kids[k].bal+n);addH('Ajuste '+N(k)+' ('+(n>0?'+':'')+n+')')}
+if(a==='undopen'){const p=S.pen.find(x=>x.id===id);if(p){S.kids[p.k].bal+=(p.taken??p.n);S.pen=S.pen.filter(x=>x!==p);addH('Devueltas '+(p.taken??p.n)+' a '+N(p.k)+' ('+p.r+')')}}
+if(a==='del')S.events=S.events.filter(x=>x.id!==id);
+if(a==='lock'){ssSet('fs-pu','0');render();return}
+if(a==='cloudtake'){if(offer){adopt(offer.j,offer.et);offer=null;setCloud('ok');toast('Datos de internet cargados')}render();return}
+if(a==='cloudput'){if(offer){SV=offer.j.v;ETAG=offer.et;keepMeta();offer=null;save();toast('Subiendo los datos de este aparato')}render();return}
+if(a==='cloudcancel'){offer=null;FID=null;FC=null;lsSet('fs-code','');render();return}
+if(a==='cloudoff'){FID=null;FC=null;lsSet('fs-code','');lsSet('fs-sv','0');lsSet('fs-etag','');SV=0;ETAG=null;setCloud('');toast('Este aparato ya no guarda en internet');render();return}
+if(a==='cloudnow'){pull();return}
+if(a==='bak'){S.lastBak=Date.now();save();const bl=new Blob([JSON.stringify(S)],{type:'application/json'}),u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download='familystars-copia-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Copia guardada en Descargas');render();return}
+render();save()});
+
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,fd=new FormData(f);
+if(f.id==='fname'){const n=String(fd.get('n')||'').trim().slice(0,20);if(!n)return;S.dragon=n;addH('El dragón se llama '+n)}
+else if(f.id==='fev'){const t=String(fd.get('t')||'').trim().slice(0,60),d=String(fd.get('d')||''),h=String(fd.get('h')||''),w=String(fd.get('w')||'todos');if(!t||!/^\d{4}-\d{2}-\d{2}$/.test(d))return;S.events.push({id:uid(),t,d,h:/^\d{2}:\d{2}$/.test(h)?h:'',w:WHO[w]?w:'todos',cd:fd.get('cd')?1:0});calSel=d;toast('Apuntado en el calendario')}
+else if(f.id==='fpnew'){const a=String(fd.get('a')),b=String(fd.get('b'));if(!/^\d{4}$/.test(a)){toast('El PIN tiene que tener 4 números');return}if(a!==b){toast('Los dos PIN no coinciden');return}S.pin=hash(a);unlock();toast('PIN guardado')}
+else if(f.id==='fpin'){if(hash(String(fd.get('a')))===S.pin){unlock();render()}else{toast('PIN incorrecto');f.reset()}return}
+else if(f.id==='fpen'){if(!unlocked())return;const n=Number(e.submitter&&e.submitter.value)||1;let r=String(fd.get('r')||'');if(r==='_otro')r=String(fd.get('o')||'').trim().slice(0,40)||'Otro';const kv=String(fd.get('k')||'k1'),ks=kv==='ambos'?KK:[kv];
+for(const k of ks){if(!KIDS[k])continue;const taken=Math.min(n,S.kids[k].bal);S.kids[k].bal-=taken;S.pen.unshift({id:uid(),t:Date.now(),k,n,taken,r});addH(N(k)+': −'+n+' ('+r+')')}S.pen=S.pen.slice(0,40);toast('Stars quitadas')}
+else if(f.id==='fmenu'){if(!unlocked())return;for(const i of [0,1,2,3,4,5,6])S.menu[i]={n:String(fd.get('n'+i)||'').trim().slice(0,50),i:String(fd.get('i'+i)||'').trim().slice(0,160)};S.menuMine=1;menuEdit=false;toast('Menú guardado')}
+else if(f.id==='fsetup'){setupSubmit(fd);return}
+else if(f.id==='fcloud'){if(!unlocked())return;cloudSubmit(String(fd.get('code')||'').trim());return}
+else if(f.id==='fnames'){if(!unlocked())return;const g=k=>String(fd.get(k)||'').trim().slice(0,k==='fam'?40:20);if(!g('k1')||!g('k2'))return;S.names={fam:g('fam'),k1:g('k1'),k2:g('k2')};toast('Nombres guardados')}
+else if(f.id==='fshop'){const t=String(fd.get('t')||'').trim().slice(0,40);if(!t)return;S.shop.push({id:uid(),t:cap(t),done:false})}
+else return;
+render();save()});
+
+document.addEventListener('change',e=>{if(e.target.id!=='fimp'||!unlocked())return;const f=e.target.files&&e.target.files[0];if(!f)return;f.text().then(t=>{const x=JSON.parse(t);if(!x||!x.v||!x.kids)throw 0;S=migrate(x);prune();save();toast('Copia recuperada');render()}).catch(()=>toast('Ese archivo no es una copia de FamilyStars'))});
+
+render();
+let lastDay=today();
+setInterval(()=>{if(today()!==lastDay){lastDay=today();render()}const r=rushState();if(r&&!r.fin){const el=document.getElementById('rt');const left=rushLeft(r);if(left<=0){ssSet('fs-rush',JSON.stringify({fin:1}));beep();render()}else if(el)el.textContent=mmss(left)}},500);
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+if(FC&&!window.claude)setCode(FC).then(()=>{if(pend)push();else pull()}).catch(()=>{});
+setInterval(()=>{if(document.visibilityState!=='visible'||!FID)return;if(pend)push();else pull()},15000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&FID){if(pend)push();else pull()}});
+window.addEventListener('online',()=>{if(FID){if(pend)push();else pull()}});
+(async()=>{let a=null;try{a=window.claude&&typeof claude.use==='function'?await claude.use('artifact'):null}catch(e){}
+if(a){art=a;if(tab==='padres')render();if(dirty)flush()}})();
+}
+</script></body></html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="dad5472e-6d28-4fe8-9490-018ec37dbf5c" data-app-host="app.netlify.com" data-account-tier="free"></script>
