@@ -1,0 +1,23 @@
+name: Importar desde Netlify
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/importar.yml']
+permissions:
+  contents: write
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar la app
+        run: |
+          for f in index.html manifest.webmanifest icon-192.png icon-512.png icon-maskable.png apple-touch-icon.png; do
+            curl -fsSL "https://familystars-casa.netlify.app/$f?v=$(date +%s)" -o "$f"
+          done
+          touch .nojekyll
+          git config user.name "familystars-bot"
+          git config user.email "familystars-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Importar la app desde Netlify" || echo "Sin cambios"
+          git push
