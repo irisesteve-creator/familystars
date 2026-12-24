@@ -87,6 +87,21 @@ nav button.on{background:#fff;color:var(--brand);border-color:#fff}
 @keyframes wig{25%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
 @keyframes jump{40%{transform:translateY(-60px) scale(1.05)}70%{transform:translateY(0) scale(.96,1.04)}}
 .fx{position:absolute;font-size:34px;animation:up 1.4s ease-out forwards;pointer-events:none}
+.fly{animation:fly 1.6s ease-in-out}
+@keyframes fly{30%{transform:translateY(-110px) rotate(-6deg)}60%{transform:translateY(-90px) rotate(6deg)}}
+.puff{animation:puff .9s ease}
+@keyframes puff{20%{transform:scale(.92,1.08)}45%{transform:scale(1.12)}60%{transform:translateX(-6px) scale(1.1)}75%{transform:translateX(6px) scale(1.06)}}
+.spin{animation:spin 1.1s ease}
+@keyframes spin{60%{transform:translateY(-40px) rotate(360deg)}100%{transform:rotate(360deg)}}
+.toys{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.toy{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border-radius:18px;border:3px solid #49b98e;background:#dff5ec;color:#13221d;font-weight:800;font-size:16px;min-height:120px;cursor:pointer;text-align:center}
+.toy .te{font-size:40px;line-height:1}
+.toy.lock{border-color:var(--line);background:var(--card);color:var(--mute);cursor:default}
+.toy.lock .te{filter:grayscale(1);opacity:.4}
+.toy small{font-weight:600;font-size:13px}
+.arr{text-align:center;position:relative;overflow:hidden}
+.arr .big{font-size:84px;line-height:1.1;animation:jump 1s ease 2}
+.arr .gift{display:inline-flex;align-items:center;gap:10px;background:#fff6d6;border:2px solid #f0cf6a;border-radius:16px;padding:10px 16px;font-weight:800;font-size:18px;margin:10px 0;color:#6b4a00}
 @keyframes up{to{transform:translateY(-160px);opacity:0}}
 .lvl{font-weight:800;color:var(--brand);margin:2px 0 12px;font-size:20px}
 .mood{font-weight:700;font-size:19px}
@@ -379,12 +394,24 @@ ${l>=2?`<path d="M76 54L68 26L92 46Z" fill="#ffcf33" stroke="#c99a00" stroke-wid
 ${l>=5?`<path d="M78 46L82 26L92 38L100 20L108 38L118 26L122 46Z" fill="#ffcf33" stroke="#c99a00" stroke-width="2" stroke-linejoin="round"/>`:''}
 </svg>`}
 
+const TOYS=[null,
+{id:'manzana',e:'🍎',t:'Manzanas del bosque',b:'Dar una manzana',fx:['🍎','😋','💚'],a:'wig',m:d=>'¡Ñam! A '+d+' le encantan las manzanas del bosque'},
+{id:'pompas',e:'🫧',t:'Pompas del lago',b:'Hacer pompas',fx:['🫧','🫧','✨'],a:'jump',m:d=>d+' persigue las pompas'},
+{id:'volar',e:'☁️',t:'Paseo por las nubes',b:'Volar',fx:['☁️','🌈','✨'],a:'fly',m:d=>'¡'+d+' vuela entre las nubes!'},
+{id:'fuego',e:'🔥',t:'Fuego mágico',b:'Echar fuego',fx:['🔥','🔥','✨'],a:'puff',m:d=>'¡Fuuuu! '+d+' ha aprendido a echar fuego'},
+{id:'fiesta',e:'🎆',t:'Fiesta en el castillo',b:'Fuegos artificiales',fx:['🎆','🎇','👑','⭐'],a:'spin',m:d=>'¡Fiesta! '+d+' es el rey del castillo'}];
+let arrive=null;
+function checkArrive(){if(needSetup())return;const i=stopOf(S.team.earned),s=lsGet('fs-stopseen');if(s===null||s===''){lsSet('fs-stopseen',String(i));return}const seen=Number(s)||0;if(i>seen){arrive={from:seen,to:i};lsSet('fs-stopseen',String(i))}else if(i<seen)lsSet('fs-stopseen',String(i))}
+function arriveHTML(){const a=arrive,s=STOPS[a.to],dn=S.dragon?esc(S.dragon):'vuestro dragón',gifts=[];for(let i=a.from+1;i<=a.to;i++)if(TOYS[i])gifts.push(TOYS[i]);
+return `<div class="modal" data-a="arrok"><div class="sheet arr" data-a="noop" role="dialog" aria-label="Nueva etapa"><div class="big">${s[2]}</div><h2>¡Habéis llegado ${['a la','al','al','a la','al','al'][a.to]} ${s[1].charAt(0).toLowerCase()+s[1].slice(1)}!</h2><p>${NE('k1')} y ${NE('k2')}, lo habéis conseguido en equipo. Premio para ${dn}:</p>${gifts.map(g=>`<div class="gift"><span style="font-size:36px">${g.e}</span>${g.t}</div>`).join('<br>')}<p class="mute">Id a Aventura y tocad el juego nuevo.</p><button class="btn" data-a="arrok">¡A jugar!</button></div></div>`}
+function toysHTML(){const e=S.team.earned,dn=S.dragon?esc(S.dragon):'el dragón';
+return `<div class="card"><div class="sec-h"><h2>Juegos de ${dn}</h2></div><p class="mute">Cada etapa del mapa desbloquea un juego nuevo.</p><div class="toys">${TOYS.map((t,i)=>{if(!t)return '';const ok=e>=STOPS[i][0];return ok?`<button class="toy" data-a="toy" data-id="${t.id}"><span class="te">${t.e}</span>${t.b}<small>${t.t}</small></button>`:`<div class="toy lock"><span class="te">${t.e}</span>🔒 ${STOPS[i][1]}<small>Faltan ${STOPS[i][0]-e} ★</small></div>`}).join('')}</div></div>`}
 const MP=[[70,250],[190,185],[300,240],[400,125],[505,195],[565,70]];
 function stopOf(e){let i=0;STOPS.forEach((s,j)=>{if(e>=s[0])i=j});return i}
 function posOf(e){const i=stopOf(e);if(i>=STOPS.length-1)return MP[MP.length-1];const a=STOPS[i][0],b=STOPS[i+1][0],t=(e-a)/(b-a),p=MP[i],q=MP[i+1];return [p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]}
 function mapSVG(){
 const path='M'+MP.map(p=>p.join(' ')).join(' L');
-const stops=STOPS.map((s,i)=>{const [x,y]=MP[i];return `<g><circle cx="${x}" cy="${y}" r="27" fill="#fff" stroke="#c99a00" stroke-width="3"/><text x="${x}" y="${y+10}" font-size="28" text-anchor="middle">${s[2]}</text><text x="${i===STOPS.length-1?632:x}" y="${y+46}" font-size="14" font-weight="800" text-anchor="${i===STOPS.length-1?'end':'middle'}" fill="#13221d" stroke="#fff" stroke-width="4" paint-order="stroke">${s[1]}</text></g>`}).join('');
+const stops=STOPS.map((s,i)=>{const [x,y]=MP[i];return `<g><circle cx="${x}" cy="${y}" r="27" fill="#fff" stroke="#c99a00" stroke-width="3"/><text x="${x}" y="${y+10}" font-size="28" text-anchor="middle">${s[2]}</text>${TOYS[i]?`<circle cx="${x+24}" cy="${y-22}" r="14" fill="${S.team.earned>=s[0]?'#ffe08a':'#e8eef0'}" stroke="#c99a00" stroke-width="2"/><text x="${x+24}" y="${y-16}" font-size="16" text-anchor="middle" opacity="${S.team.earned>=s[0]?1:.4}">${S.team.earned>=s[0]?TOYS[i].e:'🔒'}</text>`:''}<text x="${i===STOPS.length-1?632:x}" y="${y+46}" font-size="14" font-weight="800" text-anchor="${i===STOPS.length-1?'end':'middle'}" fill="#13221d" stroke="#fff" stroke-width="4" paint-order="stroke">${s[1]}</text></g>`}).join('');
 const kids=KK.map((k,i)=>{const [x,y]=posOf(S.team.earned),dx=i?16:-16;return `<g><circle cx="${x+dx}" cy="${y-38}" r="21" fill="#fff" stroke="${KIDS[k].color}" stroke-width="4"/><text x="${x+dx}" y="${y-30}" font-size="22" text-anchor="middle" font-weight="800" fill="${KIDS[k].color}">${ava(k)||esc(N(k).charAt(0))}</text></g>`}).join('');
 return `<svg class="map" viewBox="0 0 640 320" role="img" aria-label="Mapa de aventura con el avance de los niños">
 <rect width="640" height="320" fill="#9fdcf5"/><path d="M0 150 Q160 110 320 140 T640 120 V320 H0Z" fill="#8bd49a"/><path d="M0 210 Q200 180 360 215 T640 200 V320 H0Z" fill="#6cc47f"/>
@@ -426,7 +453,7 @@ top=`<section class="drag"><div class="stage" id="stage">${dragonSVG(l)}</div><d
 <div class="team">Misión en equipo de hoy: recoger juntos el salón por la noche (+5 extra).<br>${team}</div>
 <p class="mute">Cada star que ganan ${NE('k1')} y ${NE('k2')} es 1 punto para el dragón. Gastar stars en premios no le quita puntos.</p></div></section>`}
 const info=(()=>{const e=S.team.earned,i=stopOf(e),nx=STOPS[i+1];return `<div style="--kc:#0f7c63"><b>${(ava('k1')||'⭐')+(ava('k2')||'')}</b><span><strong>${NE('k1')} y ${NE('k2')}</strong> están en ${STOPS[i][1].charAt(0).toLowerCase()+STOPS[i][1].slice(1)}.<br><span class="mute">${nx?`Os faltan ${nx[0]-e} ★ para llegar a ${nx[1].charAt(0).toLowerCase()+nx[1].slice(1)}.`:'¡Habéis llegado al final del mapa!'}</span></span></div>`})();
-return top+chCard()+`<div class="card"><div class="sec-h"><h2>Mapa de aventura</h2></div>${mapSVG()}<div class="mapinfo">${info}</div><p class="mute">Cada star ganada os hace avanzar por el mapa. Gastarlas en premios no os hace retroceder.</p></div>`}
+return top+(S.dragon?toysHTML():'')+chCard()+`<div class="card"><div class="sec-h"><h2>Mapa de aventura</h2></div>${mapSVG()}<div class="mapinfo">${info}</div><p class="mute">Cada star ganada os hace avanzar por el mapa, y cada etapa trae un juego nuevo para el dragón. Gastarlas en premios no os hace retroceder.</p></div>`}
 
 function viewPrizes(){const cards=PRIZES.map(p=>`<div class="card prize"><span class="pe">${p.e}</span><h3>${p.t}</h3><p class="cost">★ ${p.c}</p>${(()=>{const a=avail(),ok=a>=p.c,pc=Math.min(100,Math.round(Math.max(0,a)/p.c*100));return `<div class="pk" style="--kc:#0f7c63"><span>Equipo</span><div class="bar sm"><i style="width:${pc}%"></i></div><button class="btn sm" data-a="req" data-k="team" data-p="${p.id}" ${ok?'':'disabled'}>${ok?'¡Lo queremos!':'Faltan '+(p.c-a)}</button></div>`})()}</div>`).join('');
 const rq=S.reqs.length?`<div class="card"><h3>Pedidos esperando a mamá o papá</h3>${S.reqs.map(r=>{const p=PRIZES.find(x=>x.id===r.p);return `<div class="li" style="--kc:${RC(r.k)}"><span class="dot"></span><span class="grow"><b>${esc(RN(r.k))}</b>: ${p?p.t:''} (★ ${r.c})</span></div>`}).join('')}</div>`:'';
@@ -508,10 +535,10 @@ let actx=null;
 function beep(){try{if(!actx)return;[0,.35,.7].forEach(t=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.25,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+t+.3);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.3)})}catch(e){}}
 
 const VIEWS={k1:()=>viewKid('k1'),k2:()=>viewKid('k2'),aventura:viewAdv,premios:viewPrizes,cal:viewCal,menu:viewMenu,padres:viewParents};
-function render(){if(S&&!needSetup()&&checkCh())save();document.title=famName();document.getElementById('app').innerHTML=header()+'<main>'+(movedBanner()+(needSetup()?viewSetup():(VIEWS[tab]||VIEWS.k1)()))+'</main>'+(picker?pickerHTML():'')+timerHTML();if(dirty&&art)setSv('Guardando…');else if(!art)setSv(cloudText())}
+function render(){if(S&&!needSetup()&&checkCh())save();if(S&&!arrive)checkArrive();document.title=famName();document.getElementById('app').innerHTML=header()+'<main>'+(movedBanner()+(needSetup()?viewSetup():(VIEWS[tab]||VIEWS.k1)()))+'</main>'+(picker?pickerHTML():arrive?arriveHTML():'')+timerHTML();if(dirty&&art)setSv('Guardando…');else if(!art)setSv(cloudText())}
 
-function fx(chars){const st=document.getElementById('stage');if(!st)return null;
-for(let i=0;i<6;i++){const s=document.createElement('span');s.className='fx';s.textContent=chars[i%chars.length];s.style.left=(20+Math.random()*60)+'%';s.style.bottom=(30+Math.random()*30)+'%';s.style.animationDelay=(i*.12)+'s';st.appendChild(s);setTimeout(()=>s.remove(),2200)}
+function fx(chars,cnt){const st=document.getElementById('stage');if(!st)return null;
+for(let i=0;i<(cnt||6);i++){const s=document.createElement('span');s.className='fx';s.textContent=chars[i%chars.length];s.style.left=(20+Math.random()*60)+'%';s.style.bottom=(30+Math.random()*30)+'%';s.style.animationDelay=(i*.12)+'s';st.appendChild(s);setTimeout(()=>s.remove(),2200)}
 return st.querySelector('svg')}
 
 async function setupSubmit(fd){const code=String(fd.get('code')||'').trim(),g=k=>String(fd.get(k)||'').trim().slice(0,k==='fam'?40:20);
@@ -533,6 +560,8 @@ if(a==='tab'){tab=k;lsSet('fs-tab',k);picker=null;render();window.scrollTo(0,0);
 if(a==='pick'){picker=k;render();return}
 if(a==='closepick'){picker=null;render();return}
 if(a==='ava'){if(picker){S.avatar[picker]=b.dataset.v;addH(N(picker)+' elige personaje '+b.dataset.v);picker=null;render();save()}return}
+if(a==='arrok'){arrive=null;tab='aventura';lsSet('fs-tab',tab);render();window.scrollTo(0,0);return}
+if(a==='toy'){const t=TOYS.find(x=>x&&x.id===id);if(!t)return;const i=TOYS.indexOf(t);if(S.team.earned<STOPS[i][0])return;window.scrollTo({top:0,behavior:'smooth'});const svg=fx(t.fx,10);if(svg){svg.classList.remove(t.a);void svg.getBoundingClientRect();svg.classList.add(t.a);setTimeout(()=>svg.classList.remove(t.a),1700)}toast(t.m(S.dragon||'El dragón'));return}
 if(a==='pet'||a==='play'){const svg=fx(a==='pet'?['💚','💛','✨']:['⭐','✨','🎈']);if(svg){const c=a==='pet'?'wig':'jump';svg.classList.remove(c);void svg.getBoundingClientRect();svg.classList.add(c);setTimeout(()=>svg.classList.remove(c),800)}return}
 if(a==='rushgo'){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume()}catch(x){}ssSet('fs-rush',JSON.stringify({run:1,end:Date.now()+600e3}));render();return}
 if(a==='rushpause'){const r=rushState();if(r)ssSet('fs-rush',JSON.stringify({run:0,rem:rushLeft(r)}));render();return}
