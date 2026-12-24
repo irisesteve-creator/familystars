@@ -66,6 +66,15 @@ nav button.on{background:#fff;color:var(--brand);border-color:#fff}
 .go{min-height:64px;padding:8px 20px;border-radius:16px;border:0;background:#18765a;color:#fff;font-weight:800;font-size:18px}
 .hint{margin-top:16px}
 .pen{background:#fde8e4;color:#8a2414;border-radius:16px;padding:12px 16px;font-weight:700;margin-bottom:14px}
+.good{background:#e1f5e8;color:#16603b;border-radius:16px;padding:12px 16px;font-weight:700;margin-bottom:14px}
+.chb{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff6d6;color:#6b4a00;border:2px solid #f0cf6a;border-radius:16px;padding:10px 14px;font-weight:700;font-size:16px;margin-bottom:14px;cursor:pointer}
+.chb .grow{flex:1}
+.wd{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.wd span{display:grid;place-items:center;width:46px;height:52px;border-radius:12px;border:2px solid var(--line);font-weight:800;font-size:14px;line-height:1.1}
+.wd span.y{background:#18765a;border-color:#18765a;color:#fff}
+.wd span.t{border-color:#c99a00}
+.wd span.f{opacity:.45}
+.chdone{background:#e1f5e8;color:#16603b;border-radius:14px;padding:10px 14px;font-weight:800}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .chips label{display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px;border-radius:99px;border:2px solid var(--line);font-weight:700}
 .chips input{width:auto;min-height:0}
@@ -258,7 +267,7 @@ const tx=v=>String(v||'').replace(/\{k1\}/g,N('k1')).replace(/\{k2\}/g,N('k2'));
 const famName=()=>String((S&&S.names||{}).fam||'').trim()||'FamilyStars';
 const needSetup=()=>!S.names||!String(S.names.k1||'').trim()||!String(S.names.k2||'').trim();
 
-function blank(){return {v:2,ts:0,pin:null,dragon:null,bonus:0,kids:{k1:{bal:0,earned:0},k2:{bal:0,earned:0}},team:{bal:0,earned:0},avatar:{},log:{},teams:{},reqs:[],hist:[],events:[],pen:[],menu:clone(DEFMENU),shop:[],seeded:0,names:null}}
+function blank(){return {v:2,ts:0,pin:null,dragon:null,bonus:0,kids:{k1:{bal:0,earned:0},k2:{bal:0,earned:0}},team:{bal:0,earned:0},good:[],chw:{},avatar:{},log:{},teams:{},reqs:[],hist:[],events:[],pen:[],menu:clone(DEFMENU),shop:[],seeded:0,names:null}}
 function rekey(x){if(!x.kids)return;const ks=Object.keys(x.kids).filter(k=>!/^k[12]$/.test(k));if(ks.length!==2)return;const M={[ks[0]]:'k1',[ks[1]]:'k2'};const R=o=>{if(!o)return;for(const k of ks)if(o[k]!==undefined){o[M[k]]=o[k];delete o[k]}};R(x.kids);R(x.avatar);
 for(const d in (x.log||{})){const L=x.log[d],n={};for(const kk in L){const i=kk.indexOf(':'),k=kk.slice(0,i);n[(M[k]||k)+kk.slice(i)]=L[kk]}x.log[d]=n}
 for(const a of ['reqs','pen'])(x[a]||[]).forEach(r=>{if(M[r.k])r.k=M[r.k]});(x.events||[]).forEach(e=>{if(M[e.w])e.w=M[e.w]})}
@@ -273,7 +282,7 @@ S.events.push({id:uid(),t:'Navidad',d:xm+'-12-25',h:'',w:'todos',cd:1},{id:uid()
 function prune(){const lim=key(addDays(new Date(),-14)),y=key(addDays(new Date(),-1));
 for(const k of Object.keys(S.log))if(k<lim)delete S.log[k];
 for(const k of Object.keys(S.teams))if(k<lim)delete S.teams[k];
-S.events=S.events.filter(e=>e.d>=y);S.hist=S.hist.slice(0,40);S.pen=S.pen.slice(0,40)}
+S.events=S.events.filter(e=>e.d>=y);S.hist=S.hist.slice(0,40);S.pen=S.pen.slice(0,40);S.good=S.good.slice(0,40);const cl=key(addDays(new Date(),-60));for(const k of Object.keys(S.chw))if(k<cl)delete S.chw[k]}
 seed();prune();
 
 let tab=lsGet('fs-tab')||'k1';if(tab==='dragon')tab='aventura';if(!/^(k1|k2|aventura|premios|cal|menu|padres)$/.test(tab))tab='k1';
@@ -327,6 +336,21 @@ const XP=()=>S.team.earned+S.bonus;
 const levelOf=xp=>{let l=0;LEVELS.forEach((L,i)=>{if(xp>=L[0])l=i});return l};
 function dayLabel(k){const n=diffDays(k);if(n===0)return 'Hoy';if(n===-1)return 'Ayer';if(n===1)return 'Mañana';return fmtLong(parseK(k))}
 function penToday(k){const d=today();return S.pen.filter(p=>p.k===k&&key(new Date(p.t))===d)}
+function goodToday(k){const d=today();return S.good.filter(p=>p.k===k&&key(new Date(p.t))===d)}
+const slotDone=(day,sl)=>KK.every(k=>{const ts=tasksOn(k,parseK(day)).filter(t=>t.sl===sl);return ts.length>0&&ts.every(t=>status(day,k,t.id)==='ok')});
+const CH=[
+{id:'paz',e:'🕊️',t:'Semana sin peleas',sh:'Sin peleas',d:'Días enteros sin que os quiten ninguna star. Cuenta al terminar cada día.',g:5,f:day=>day<today()&&!S.pen.some(p=>key(new Date(p.t))===day)},
+{id:'noches',e:'🌙',t:'Noches de campeonas',sh:'Noches completas',d:'Noches en las que las dos hacéis todas las tareas de la noche (y mamá o papá las aprueban).',g:4,f:day=>slotDone(day,'n')},
+{id:'mananas',e:'☀️',t:'Mañanas perfectas',sh:'Mañanas completas',d:'Mañanas en las que las dos hacéis todas las tareas de la mañana.',g:5,f:day=>slotDone(day,'m')},
+{id:'salon',e:'🛋️',t:'Equipo recogedor',sh:'Salón juntas',d:'Días en los que recogéis el salón juntas por la noche.',g:5,f:day=>!!S.teams[day]},
+{id:'rush',e:'⏱️',t:'Reto Happy Rush',sh:'Happy Rush',d:'Días en los que las dos hacéis el Happy Rush después de cenar.',g:5,f:day=>KK.every(k=>status(day,k,'rush')==='ok')}];
+const CHR=20;
+function weekInfo(){const n=new Date(),mon=addDays(parseK(today()),-((n.getDay()+6)%7)),wk=key(mon),c=CH[Math.floor(dayNo(mon)/7)%CH.length];
+const days=[0,1,2,3,4,5,6].map(i=>key(addDays(mon,i))),done=days.filter(d=>d<=today()&&c.f(d));return {wk,c,days,done,n:done.length,won:!!S.chw[wk]}}
+function checkCh(){const w=weekInfo();if(w.won||w.n<w.c.g)return false;S.chw[w.wk]=w.c.id;S.team.bal+=CHR;S.team.earned+=CHR;addH('Reto de la semana conseguido: '+w.c.t+' (+'+CHR+')');setTimeout(()=>toast('🏆 ¡Reto de la semana conseguido! +'+CHR+' ★'),300);return true}
+function chBanner(){const w=weekInfo();return `<button class="chb" data-a="tab" data-k="aventura"><span style="font-size:28px">🏆</span><span class="grow">Reto de la semana: ${w.c.sh}</span><span>${w.won?'¡Conseguido! 🎉':w.n+' de '+w.c.g}</span></button>`}
+function chCard(){const w=weekInfo(),L=['L','M','X','J','V','S','D'];
+return `<div class="card"><div class="sec-h"><h2>🏆 Reto de la semana</h2><span class="mute">+${CHR} ★ para el equipo</span></div><h3 style="margin:4px 0">${w.c.e} ${w.c.t}</h3><p class="mute" style="margin:4px 0">${w.c.d} Hay que conseguir ${w.c.g}.</p><div class="wd">${w.days.map((d,i)=>`<span class="${w.done.includes(d)?'y':''}${d===today()?' t':''}${d>today()?' f':''}">${L[i]}<br>${w.done.includes(d)?'✓':'·'}</span>`).join('')}</div>${w.won?`<p class="chdone">¡Conseguido! Habéis ganado ${CHR} ★ 🎉</p>`:`<div class="bar"><i style="width:${Math.round(Math.min(w.n,w.c.g)/w.c.g*100)}%"></i></div><p class="mute">${w.n} de ${w.c.g}. Cada lunes empieza un reto nuevo.</p>`}</div>`}
 const ava=k=>S.avatar[k]||'';
 
 function approve(day,k,id){const t=findT(k,id),L=S.log[day];if(!t||!L||L[k+':'+id]!=='p')return;
@@ -383,6 +407,7 @@ const groups=SLOTS.map(([sl,lab,ic])=>{const ts=list.filter(t=>t.sl===sl);const 
 const rush=sl==='n'?`<div class="rush"><span class="lab">AL TERMINAR DE CENAR · 10 minutos todos juntos</span>${card(k,{...RUSH,t:K.big?job.sh:'Happy Rush: '+job.t.charAt(0).toLowerCase()+job.t.slice(1),e:job.e},day,K.big)}<button class="go" data-a="rushgo">⏱️ Empezar 10 min</button></div>`:'';
 return `<h3 class="slot">${ic} ${lab} <span>${n} de ${tot}</span></h3><div class="grid${K.big?' big':''}">${rush}${ts.map(t=>card(k,t,day,K.big)).join('')}</div>`}).join('');
 return `<section class="kid" style="--kc:${K.color}"><button class="av${ava(k)?' emo':''}" data-a="pick" data-k="${k}" aria-label="Elegir personaje">${ava(k)||esc(N(k).charAt(0))}</button><div><h2>${NE(k)}</h2><p class="bal"><span class="star">★</span> ${S.team.bal} <small>stars del equipo</small></p>${pp?`<p class="pp">+${pp} esperando a mamá o papá</p>`:''}${ava(k)?'':'<p class="mute" style="margin:0">Toca el círculo para elegir tu personaje</p>'}</div><div class="prog"><p>${done} de ${all.length} tareas hoy</p><div class="bar"><i style="width:${Math.round(done/all.length*100)}%"></i></div></div></section>
+${(()=>{const g=goodToday(k);return g.length?`<div class="good">🌟 Hoy has ganado ${g.reduce((a,p)=>a+p.n,0)} ★ extra: ${[...new Set(g.map(p=>esc(p.r).toLowerCase()))].join(', ')}</div>`:''})()}${chBanner()}
 ${pt.length?`<div class="pen">😠 Hoy has perdido ${pt.reduce((a,p)=>a+(p.taken??p.n),0)} ★: ${[...new Set(pt.map(p=>esc(p.r).toLowerCase()))].join(', ')}</div>`:''}
 ${groups}
 <p class="mute hint">Toca una tarea cuando la termines (⏳). Cuando mamá o papá la aprueben (✓), las stars van al bote del equipo. Si te has equivocado, vuelve a tocarla.</p>`}
@@ -401,7 +426,7 @@ top=`<section class="drag"><div class="stage" id="stage">${dragonSVG(l)}</div><d
 <div class="team">Misión en equipo de hoy: recoger juntos el salón por la noche (+5 extra).<br>${team}</div>
 <p class="mute">Cada star que ganan ${NE('k1')} y ${NE('k2')} es 1 punto para el dragón. Gastar stars en premios no le quita puntos.</p></div></section>`}
 const info=(()=>{const e=S.team.earned,i=stopOf(e),nx=STOPS[i+1];return `<div style="--kc:#0f7c63"><b>${(ava('k1')||'⭐')+(ava('k2')||'')}</b><span><strong>${NE('k1')} y ${NE('k2')}</strong> están en ${STOPS[i][1].charAt(0).toLowerCase()+STOPS[i][1].slice(1)}.<br><span class="mute">${nx?`Os faltan ${nx[0]-e} ★ para llegar a ${nx[1].charAt(0).toLowerCase()+nx[1].slice(1)}.`:'¡Habéis llegado al final del mapa!'}</span></span></div>`})();
-return top+`<div class="card"><div class="sec-h"><h2>Mapa de aventura</h2></div>${mapSVG()}<div class="mapinfo">${info}</div><p class="mute">Cada star ganada os hace avanzar por el mapa. Gastarlas en premios no os hace retroceder.</p></div>`}
+return top+chCard()+`<div class="card"><div class="sec-h"><h2>Mapa de aventura</h2></div>${mapSVG()}<div class="mapinfo">${info}</div><p class="mute">Cada star ganada os hace avanzar por el mapa. Gastarlas en premios no os hace retroceder.</p></div>`}
 
 function viewPrizes(){const cards=PRIZES.map(p=>`<div class="card prize"><span class="pe">${p.e}</span><h3>${p.t}</h3><p class="cost">★ ${p.c}</p>${(()=>{const a=avail(),ok=a>=p.c,pc=Math.min(100,Math.round(Math.max(0,a)/p.c*100));return `<div class="pk" style="--kc:#0f7c63"><span>Equipo</span><div class="bar sm"><i style="width:${pc}%"></i></div><button class="btn sm" data-a="req" data-k="team" data-p="${p.id}" ${ok?'':'disabled'}>${ok?'¡Lo queremos!':'Faltan '+(p.c-a)}</button></div>`})()}</div>`).join('');
 const rq=S.reqs.length?`<div class="card"><h3>Pedidos esperando a mamá o papá</h3>${S.reqs.map(r=>{const p=PRIZES.find(x=>x.id===r.p);return `<div class="li" style="--kc:${RC(r.k)}"><span class="dot"></span><span class="grow"><b>${esc(RN(r.k))}</b>: ${p?p.t:''} (★ ${r.c})</span></div>`}).join('')}</div>`:'';
@@ -443,11 +468,13 @@ const tasks=pt.length?pt.map(p=>`<div class="li" style="--kc:${KIDS[p.k].color}"
 const reqs=S.reqs.length?S.reqs.map(r=>{const p=PRIZES.find(x=>x.id===r.p);return `<div class="li" style="--kc:${RC(r.k)}"><span class="dot"></span><span style="font-size:28px">${p?p.e:''}</span><span class="grow"><b>${esc(RN(r.k))}</b>: ${p?p.t:''} (★ ${r.c})</span><button class="btn sm" data-a="rok" data-id="${r.id}">Dárselo</button><button class="btn sm sec" data-a="rno" data-id="${r.id}">No</button></div>`}).join(''):'<p class="mute">Nadie ha pedido un premio.</p>';
 const tp=S.pen.filter(p=>key(new Date(p.t))===dk);
 const pen=`<div class="card"><div class="sec-h"><h2>Quitar stars</h2></div><p class="mute">Si se portan mal o se pelean. Se quitan del bote del equipo y lo verán en su pestaña durante el día. No baja de 0 ni les hace retroceder en el mapa o en el dragón.</p><form id="fpen"><div class="chips">${[['k1',N('k1')],['k2',N('k2')],['ambos','Los dos']].map(([v,l],i)=>`<label><input type="radio" name="k" value="${v}" ${i===0?'checked':''}>${esc(l)}</label>`).join('')}</div><div class="chips">${['Pelearse','Pegar','Mentir','Portarse mal','No hacer caso','Contestar mal'].map((r,i)=>`<label><input type="radio" name="r" value="${r}" ${i===0?'checked':''}>${r}</label>`).join('')}<label><input type="radio" name="r" value="_otro">Otro</label></div><input name="o" maxlength="40" placeholder="Si es otro motivo, escríbelo aquí" aria-label="Otro motivo"><div class="row">${[1,2,3,5].map(n=>`<button class="btn sm" name="n" value="${n}" style="background:#c2412d">−${n} ★</button>`).join('')}</div></form>${tp.length?'<h3 style="margin-top:10px">Quitadas hoy</h3>'+tp.map(p=>`<div class="li" style="--kc:${KIDS[p.k].color}"><span class="dot"></span><span class="grow"><b>${NE(p.k)}</b>: −${p.taken??p.n} ★ · ${esc(p.r)}</span><button class="btn sm sec" data-a="undopen" data-id="${esc(p.id)}">Devolver</button></div>`).join(''):''}</div>`;
+const tg=S.good.filter(p=>key(new Date(p.t))===dk);
+const good=`<div class="card"><div class="sec-h"><h2>Dar stars por portarse bien</h2></div><p class="mute">Cuando las pilléis ayudándose o portándose bien. Van al bote del equipo, cuentan para el dragón y el mapa, y lo verán en su pestaña durante el día.</p><form id="fgood"><div class="chips">${[['k1',N('k1')],['k2',N('k2')],['ambos','Las dos']].map(([v,l],i)=>`<label><input type="radio" name="k" value="${v}" ${i===0?'checked':''}>${esc(l)}</label>`).join('')}</div><div class="chips">${['Ayudar a su hermana','Compartir','Ser amable','Recoger sin que se lo pidan','Portarse muy bien','Hacer caso a la primera'].map((r,i)=>`<label><input type="radio" name="r" value="${r}" ${i===0?'checked':''}>${r}</label>`).join('')}<label><input type="radio" name="r" value="_otro">Otro</label></div><input name="o" maxlength="40" placeholder="Si es otro motivo, escríbelo aquí" aria-label="Otro motivo"><div class="row">${[1,2,3,5].map(n=>`<button class="btn sm" name="n" value="${n}" style="background:#18765a">+${n} ★</button>`).join('')}</div></form>${tg.length?'<h3 style="margin-top:10px">Dadas hoy</h3>'+tg.map(p=>`<div class="li" style="--kc:${KIDS[p.k].color}"><span class="dot"></span><span class="grow"><b>${NE(p.k)}</b>: +${p.n} ★ · ${esc(p.r)}</span><button class="btn sm sec" data-a="undogood" data-id="${esc(p.id)}">Quitar</button></div>`).join(''):''}</div>`;
 const adj=`<div class="adj" style="--kc:#0f7c63"><b>Equipo</b><span>★ ${S.team.bal}</span><button class="btn sm sec" data-a="adj" data-k="team" data-n="-1">−1</button><button class="btn sm sec" data-a="adj" data-k="team" data-n="1">+1</button><button class="btn sm sec" data-a="adj" data-k="team" data-n="5">+5</button></div>`;
 const hist=S.hist.slice(0,15).map(h=>`<div class="li"><span class="mute" style="min-width:110px">${new Date(h.t).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span><span class="grow">${esc(h.x)}</span></div>`).join('')||'<p class="mute">Aún no hay movimientos.</p>';
 const bak=art?'':`<div class="card"><div class="sec-h"><h2>Copia de seguridad</h2></div><p class="mute">Todo se guarda solo en esta tablet. Guarda una copia de vez en cuando (por ejemplo, cada mes) por si se borran los datos del navegador o cambiáis de tablet.</p><div class="row"><button class="btn" data-a="bak">Guardar copia</button><label class="btn sec" style="display:inline-flex;align-items:center">Recuperar copia<input id="fimp" type="file" accept=".json,application/json" hidden></label></div>${S.lastBak?`<p class="mute">Última copia: ${new Date(S.lastBak).toLocaleDateString('es-ES')}</p>`:''}</div>`;
 return `<div class="card"><div class="sec-h"><h2>Tareas por aprobar</h2>${pt.length>1?'<button class="btn sm" data-a="okall">Aprobar todas</button>':''}</div>${tasks}</div>
-<div class="card"><div class="sec-h"><h2>Premios pedidos</h2></div>${reqs}</div>${pen}
+<div class="card"><div class="sec-h"><h2>Premios pedidos</h2></div>${reqs}</div>${good}${pen}
 <div class="card"><div class="sec-h"><h2>Ajustar stars</h2></div><p class="mute">Para corregir errores o dar un extra. No cambia el dragón ni el mapa.</p>${adj}</div>
 <div class="card"><div class="sec-h"><h2>Últimos movimientos</h2></div>${hist}</div>${cloudCard()}${bak}
 <div class="card"><div class="sec-h"><h2>Nombres</h2></div><p class="mute">Se guardan solo en este aparato.</p>${namesForm('fnames','Guardar nombres')}</div>
@@ -481,7 +508,7 @@ let actx=null;
 function beep(){try{if(!actx)return;[0,.35,.7].forEach(t=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.25,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+t+.3);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.3)})}catch(e){}}
 
 const VIEWS={k1:()=>viewKid('k1'),k2:()=>viewKid('k2'),aventura:viewAdv,premios:viewPrizes,cal:viewCal,menu:viewMenu,padres:viewParents};
-function render(){document.title=famName();document.getElementById('app').innerHTML=header()+'<main>'+(movedBanner()+(needSetup()?viewSetup():(VIEWS[tab]||VIEWS.k1)()))+'</main>'+(picker?pickerHTML():'')+timerHTML();if(dirty&&art)setSv('Guardando…');else if(!art)setSv(cloudText())}
+function render(){if(S&&!needSetup()&&checkCh())save();document.title=famName();document.getElementById('app').innerHTML=header()+'<main>'+(movedBanner()+(needSetup()?viewSetup():(VIEWS[tab]||VIEWS.k1)()))+'</main>'+(picker?pickerHTML():'')+timerHTML();if(dirty&&art)setSv('Guardando…');else if(!art)setSv(cloudText())}
 
 function fx(chars){const st=document.getElementById('stage');if(!st)return null;
 for(let i=0;i<6;i++){const s=document.createElement('span');s.className='fx';s.textContent=chars[i%chars.length];s.style.left=(20+Math.random()*60)+'%';s.style.bottom=(30+Math.random()*30)+'%';s.style.animationDelay=(i*.12)+'s';st.appendChild(s);setTimeout(()=>s.remove(),2200)}
@@ -499,7 +526,7 @@ catch(e){FID=null;FC=null;lsSet('fs-code','');setCloud('');toast('No hay conexi�
 async function cloudSubmit(code){if(code.length<6){toast('El código tiene que tener al menos 6 letras o números');return}
 try{await setCode(code);const {et,j}=await remoteGet();if(j&&j.s){offer={j,et};render();return}SV=0;ETAG=et||'null_etag';keepMeta();render();save();toast('Guardado en internet')}
 catch(e){FID=null;FC=null;lsSet('fs-code','');toast('No hay conexión a internet. Inténtalo de nuevo.')}}
-const PA=['ok','no','okall','rok','rno','adj','del','lock','undopen','bak','cloudtake','cloudput','cloudcancel','cloudoff','cloudnow'];
+const PA=['undogood','ok','no','okall','rok','rno','adj','del','lock','undopen','bak','cloudtake','cloudput','cloudcancel','cloudoff','cloudnow'];
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=b.dataset.k,id=b.dataset.id,day=b.dataset.d;
 if(a==='noop')return;
 if(a==='tab'){tab=k;lsSet('fs-tab',k);picker=null;render();window.scrollTo(0,0);return}
@@ -532,6 +559,7 @@ if(a==='rok'){const r=S.reqs.find(x=>x.id===id);if(r&&S.team.bal<r.c){toast('Aho
 if(a==='rno')S.reqs=S.reqs.filter(x=>x.id!==id);
 if(a==='adj'){const n=Number(b.dataset.n);S.team.bal=Math.max(0,S.team.bal+n);addH('Ajuste del equipo ('+(n>0?'+':'')+n+')')}
 if(a==='undopen'){const p=S.pen.find(x=>x.id===id);if(p){S.team.bal+=(p.taken??p.n);S.pen=S.pen.filter(x=>x!==p);addH('Devueltas '+(p.taken??p.n)+' a '+N(p.k)+' ('+p.r+')')}}
+if(a==='undogood'){const p=S.good.find(x=>x.id===id);if(p){S.team.bal=Math.max(0,S.team.bal-p.n);S.team.earned=Math.max(0,S.team.earned-p.n);if(S.kids[p.k])S.kids[p.k].earned=Math.max(0,S.kids[p.k].earned-p.n);S.good=S.good.filter(x=>x!==p);addH('Quitadas '+p.n+' a '+N(p.k)+' ('+p.r+')')}}
 if(a==='del')S.events=S.events.filter(x=>x.id!==id);
 if(a==='lock'){ssSet('fs-pu','0');render();return}
 if(a==='cloudtake'){if(offer){adopt(offer.j,offer.et);offer=null;setCloud('ok');toast('Datos de internet cargados')}render();return}
@@ -549,6 +577,8 @@ else if(f.id==='fpnew'){const a=String(fd.get('a')),b=String(fd.get('b'));if(!/^
 else if(f.id==='fpin'){if(hash(String(fd.get('a')))===S.pin){unlock();render()}else{toast('PIN incorrecto');f.reset()}return}
 else if(f.id==='fpen'){if(!unlocked())return;const n=Number(e.submitter&&e.submitter.value)||1;let r=String(fd.get('r')||'');if(r==='_otro')r=String(fd.get('o')||'').trim().slice(0,40)||'Otro';const kv=String(fd.get('k')||'k1'),ks=kv==='ambos'?KK:[kv];
 for(const k of ks){if(!KIDS[k])continue;const taken=Math.min(n,S.team.bal);S.team.bal-=taken;S.pen.unshift({id:uid(),t:Date.now(),k,n,taken,r});addH(N(k)+': −'+n+' ('+r+')')}S.pen=S.pen.slice(0,40);toast('Stars quitadas')}
+else if(f.id==='fgood'){if(!unlocked())return;const n=Number(e.submitter&&e.submitter.value)||1;let r=String(fd.get('r')||'');if(r==='_otro')r=String(fd.get('o')||'').trim().slice(0,40)||'Portarse bien';const kv=String(fd.get('k')||'k1'),ks=kv==='ambos'?KK:[kv];
+for(const k of ks){if(!KIDS[k])continue;S.team.bal+=n;S.team.earned+=n;S.kids[k].earned+=n;S.good.unshift({id:uid(),t:Date.now(),k,n,r});addH(N(k)+': +'+n+' ('+r+')')}S.good=S.good.slice(0,40);toast('¡Stars dadas! 🌟')}
 else if(f.id==='fmenu'){if(!unlocked())return;for(const i of [0,1,2,3,4,5,6])S.menu[i]={n:String(fd.get('n'+i)||'').trim().slice(0,50),i:String(fd.get('i'+i)||'').trim().slice(0,160)};S.menuMine=1;menuEdit=false;toast('Menú guardado')}
 else if(f.id==='fsetup'){setupSubmit(fd);return}
 else if(f.id==='fcloud'){if(!unlocked())return;cloudSubmit(String(fd.get('code')||'').trim());return}
